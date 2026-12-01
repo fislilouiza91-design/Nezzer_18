@@ -1,0 +1,16 @@
+package com.taobao.android.trade.expr;
+
+import java.util.Map;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes4.dex */
+class MapValueResolver implements ValueResolver {
+    @Override // com.taobao.android.trade.expr.ValueResolver
+    public boolean canResolve(Object obj, Class<?> cls, String str) {
+        return obj instanceof Map;
+    }
+
+    @Override // com.taobao.android.trade.expr.ValueResolver
+    public Object resolve(Object obj, Class<?> cls, String str) {
+        return ((Map) obj).get(str);
+    }
+}

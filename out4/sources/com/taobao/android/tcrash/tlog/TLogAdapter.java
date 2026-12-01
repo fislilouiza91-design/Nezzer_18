@@ -1,0 +1,36 @@
+package com.taobao.android.tcrash.tlog;
+
+import com.taobao.android.tcrash.log.Logger;
+import com.taobao.tao.log.TLog;
+import java.util.Map;
+import org.json.JSONObject;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes4.dex */
+public class TLogAdapter {
+    private static String format2String(Object... objArr) {
+        if (objArr == null || objArr.length == 0) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (Object obj : objArr) {
+            if (obj != null) {
+                String strMap2Json = obj instanceof Map ? map2Json((Map) obj) : obj.toString();
+                sb.append("->");
+                sb.append(strMap2Json);
+            }
+        }
+        return sb.toString();
+    }
+
+    public static void log(String str, Object... objArr) {
+        try {
+            TLog.loge("CrashReport", str, format2String(objArr));
+        } catch (Throwable th) {
+            Logger.printThrowable(th);
+        }
+    }
+
+    private static String map2Json(Map map) {
+        return new JSONObject(map).toString();
+    }
+}

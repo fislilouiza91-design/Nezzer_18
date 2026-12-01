@@ -1,0 +1,228 @@
+package com.google.android.gms.measurement.internal;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.text.TextUtils;
+import androidx.annotation.Nullable;
+import com.google.android.gms.common.internal.safeparcel.AbstractSafeParcelable;
+import com.google.android.gms.common.internal.safeparcel.SafeParcelable;
+import java.util.List;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes4.dex */
+@SafeParcelable.Class(creator = "AppMetadataCreator")
+@SafeParcelable.Reserved({1, 17, 20})
+public final class zzq extends AbstractSafeParcelable {
+    public static final Parcelable.Creator<zzq> CREATOR = new x9();
+
+    @Nullable
+    @SafeParcelable.Field(id = 2)
+    public final String zza;
+
+    @Nullable
+    @SafeParcelable.Field(id = 3)
+    public final String zzb;
+
+    @Nullable
+    @SafeParcelable.Field(id = 4)
+    public final String zzc;
+
+    @Nullable
+    @SafeParcelable.Field(id = 5)
+    public final String zzd;
+
+    @SafeParcelable.Field(id = 6)
+    public final long zze;
+
+    @SafeParcelable.Field(id = 7)
+    public final long zzf;
+
+    @Nullable
+    @SafeParcelable.Field(id = 8)
+    public final String zzg;
+
+    @SafeParcelable.Field(defaultValue = "true", id = 9)
+    public final boolean zzh;
+
+    @SafeParcelable.Field(id = 10)
+    public final boolean zzi;
+
+    @SafeParcelable.Field(defaultValueUnchecked = "Integer.MIN_VALUE", id = 11)
+    public final long zzj;
+
+    @Nullable
+    @SafeParcelable.Field(id = 12)
+    public final String zzk;
+
+    @SafeParcelable.Field(id = 13)
+    @Deprecated
+    public final long zzl;
+
+    @SafeParcelable.Field(id = 14)
+    public final long zzm;
+
+    @SafeParcelable.Field(id = 15)
+    public final int zzn;
+
+    @SafeParcelable.Field(defaultValue = "true", id = 16)
+    public final boolean zzo;
+
+    @SafeParcelable.Field(id = 18)
+    public final boolean zzp;
+
+    @Nullable
+    @SafeParcelable.Field(id = 19)
+    public final String zzq;
+
+    @Nullable
+    @SafeParcelable.Field(id = 21)
+    public final Boolean zzr;
+
+    @SafeParcelable.Field(id = 22)
+    public final long zzs;
+
+    @Nullable
+    @SafeParcelable.Field(id = 23)
+    public final List zzt;
+
+    @Nullable
+    @SafeParcelable.Field(id = 24)
+    public final String zzu;
+
+    @SafeParcelable.Field(defaultValue = "", id = 25)
+    public final String zzv;
+
+    @SafeParcelable.Field(defaultValue = "", id = 26)
+    public final String zzw;
+
+    @Nullable
+    @SafeParcelable.Field(id = 27)
+    public final String zzx;
+
+    @SafeParcelable.Field(defaultValue = "false", id = 28)
+    public final boolean zzy;
+
+    @SafeParcelable.Field(id = 29)
+    public final long zzz;
+
+    public zzq(@Nullable String str, @Nullable String str2, @Nullable String str3, long j, @Nullable String str4, long j2, long j3, @Nullable String str5, boolean z, boolean z2, @Nullable String str6, long j4, long j5, int i, boolean z3, boolean z4, @Nullable String str7, @Nullable Boolean bool, long j6, @Nullable List list, @Nullable String str8, String str9, String str10, @Nullable String str11, boolean z5, long j7) {
+        com.google.android.gms.common.internal.g.e(str);
+        this.zza = str;
+        this.zzb = true == TextUtils.isEmpty(str2) ? null : str2;
+        this.zzc = str3;
+        this.zzj = j;
+        this.zzd = str4;
+        this.zze = j2;
+        this.zzf = j3;
+        this.zzg = str5;
+        this.zzh = z;
+        this.zzi = z2;
+        this.zzk = str6;
+        this.zzl = 0L;
+        this.zzm = j5;
+        this.zzn = i;
+        this.zzo = z3;
+        this.zzp = z4;
+        this.zzq = str7;
+        this.zzr = bool;
+        this.zzs = j6;
+        this.zzt = list;
+        this.zzu = null;
+        this.zzv = str9;
+        this.zzw = str10;
+        this.zzx = str11;
+        this.zzy = z5;
+        this.zzz = j7;
+    }
+
+    @Override // android.os.Parcelable
+    public final void writeToParcel(Parcel parcel, int i) {
+        int iP = ai1.a.p(parcel, 20293);
+        ai1.a.k(parcel, 2, this.zza, false);
+        ai1.a.k(parcel, 3, this.zzb, false);
+        ai1.a.k(parcel, 4, this.zzc, false);
+        ai1.a.k(parcel, 5, this.zzd, false);
+        long j = this.zze;
+        ai1.a.r(parcel, 6, 8);
+        parcel.writeLong(j);
+        long j2 = this.zzf;
+        ai1.a.r(parcel, 7, 8);
+        parcel.writeLong(j2);
+        ai1.a.k(parcel, 8, this.zzg, false);
+        boolean z = this.zzh;
+        ai1.a.r(parcel, 9, 4);
+        parcel.writeInt(z ? 1 : 0);
+        boolean z2 = this.zzi;
+        ai1.a.r(parcel, 10, 4);
+        parcel.writeInt(z2 ? 1 : 0);
+        long j3 = this.zzj;
+        ai1.a.r(parcel, 11, 8);
+        parcel.writeLong(j3);
+        ai1.a.k(parcel, 12, this.zzk, false);
+        long j4 = this.zzl;
+        ai1.a.r(parcel, 13, 8);
+        parcel.writeLong(j4);
+        long j5 = this.zzm;
+        ai1.a.r(parcel, 14, 8);
+        parcel.writeLong(j5);
+        int i2 = this.zzn;
+        ai1.a.r(parcel, 15, 4);
+        parcel.writeInt(i2);
+        boolean z3 = this.zzo;
+        ai1.a.r(parcel, 16, 4);
+        parcel.writeInt(z3 ? 1 : 0);
+        boolean z4 = this.zzp;
+        ai1.a.r(parcel, 18, 4);
+        parcel.writeInt(z4 ? 1 : 0);
+        ai1.a.k(parcel, 19, this.zzq, false);
+        Boolean bool = this.zzr;
+        if (bool != null) {
+            ai1.a.r(parcel, 21, 4);
+            parcel.writeInt(bool.booleanValue() ? 1 : 0);
+        }
+        long j6 = this.zzs;
+        ai1.a.r(parcel, 22, 8);
+        parcel.writeLong(j6);
+        ai1.a.m(parcel, 23, this.zzt);
+        ai1.a.k(parcel, 24, this.zzu, false);
+        ai1.a.k(parcel, 25, this.zzv, false);
+        ai1.a.k(parcel, 26, this.zzw, false);
+        ai1.a.k(parcel, 27, this.zzx, false);
+        boolean z5 = this.zzy;
+        ai1.a.r(parcel, 28, 4);
+        parcel.writeInt(z5 ? 1 : 0);
+        long j7 = this.zzz;
+        ai1.a.r(parcel, 29, 8);
+        parcel.writeLong(j7);
+        ai1.a.q(parcel, iP);
+    }
+
+    @SafeParcelable.Constructor
+    public zzq(@Nullable @SafeParcelable.Param(id = 2) String str, @Nullable @SafeParcelable.Param(id = 3) String str2, @Nullable @SafeParcelable.Param(id = 4) String str3, @Nullable @SafeParcelable.Param(id = 5) String str4, @SafeParcelable.Param(id = 6) long j, @SafeParcelable.Param(id = 7) long j2, @Nullable @SafeParcelable.Param(id = 8) String str5, @SafeParcelable.Param(id = 9) boolean z, @SafeParcelable.Param(id = 10) boolean z2, @SafeParcelable.Param(id = 11) long j3, @Nullable @SafeParcelable.Param(id = 12) String str6, @SafeParcelable.Param(id = 13) long j4, @SafeParcelable.Param(id = 14) long j5, @SafeParcelable.Param(id = 15) int i, @SafeParcelable.Param(id = 16) boolean z3, @SafeParcelable.Param(id = 18) boolean z4, @Nullable @SafeParcelable.Param(id = 19) String str7, @Nullable @SafeParcelable.Param(id = 21) Boolean bool, @SafeParcelable.Param(id = 22) long j6, @Nullable @SafeParcelable.Param(id = 23) List list, @Nullable @SafeParcelable.Param(id = 24) String str8, @SafeParcelable.Param(id = 25) String str9, @SafeParcelable.Param(id = 26) String str10, @SafeParcelable.Param(id = 27) String str11, @SafeParcelable.Param(id = 28) boolean z5, @SafeParcelable.Param(id = 29) long j7) {
+        this.zza = str;
+        this.zzb = str2;
+        this.zzc = str3;
+        this.zzj = j3;
+        this.zzd = str4;
+        this.zze = j;
+        this.zzf = j2;
+        this.zzg = str5;
+        this.zzh = z;
+        this.zzi = z2;
+        this.zzk = str6;
+        this.zzl = j4;
+        this.zzm = j5;
+        this.zzn = i;
+        this.zzo = z3;
+        this.zzp = z4;
+        this.zzq = str7;
+        this.zzr = bool;
+        this.zzs = j6;
+        this.zzt = list;
+        this.zzu = str8;
+        this.zzv = str9;
+        this.zzw = str10;
+        this.zzx = str11;
+        this.zzy = z5;
+        this.zzz = j7;
+    }
+}

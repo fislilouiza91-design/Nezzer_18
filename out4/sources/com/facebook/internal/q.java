@@ -1,0 +1,13 @@
+package com.facebook.internal;
+
+import java.io.File;
+import java.io.FilenameFilter;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes4.dex */
+public final /* synthetic */ class q implements FilenameFilter {
+    @Override // java.io.FilenameFilter
+    public final boolean accept(File file, String str) {
+        kotlin.jvm.internal.i.e(str, "filename");
+        return kotlin.text.t.t(str, "buffer", false);
+    }
+}

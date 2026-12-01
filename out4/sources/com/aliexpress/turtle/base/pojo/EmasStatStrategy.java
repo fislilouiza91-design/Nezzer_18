@@ -1,0 +1,18 @@
+package com.aliexpress.turtle.base.pojo;
+
+import com.alibaba.fastjson.JSON;
+import ie.a;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes4.dex */
+public class EmasStatStrategy extends Switch {
+    public VersionStrategyInfo versionStrategy;
+
+    public String toString() {
+        try {
+            int i = a.a;
+            return JSON.toJSONString(this);
+        } catch (Throwable unused) {
+            return "";
+        }
+    }
+}
