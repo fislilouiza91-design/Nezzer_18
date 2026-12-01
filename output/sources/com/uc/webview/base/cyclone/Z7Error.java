@@ -1,0 +1,24 @@
+package com.uc.webview.base.cyclone;
+
+import com.uc.webview.base.cyclone.annotations.Api;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes5.dex */
+@Api
+public interface Z7Error {
+    public static final int SZ_ERROR_ARCHIVE = -16;
+    public static final int SZ_ERROR_CRC = -3;
+    public static final int SZ_ERROR_DATA = -1;
+    public static final int SZ_ERROR_FAIL = -11;
+    public static final int SZ_ERROR_INCORRECT_COMMAND = -18;
+    public static final int SZ_ERROR_INPUT_EOF = -6;
+    public static final int SZ_ERROR_MEM = -2;
+    public static final int SZ_ERROR_NO_ARCHIVE = -17;
+    public static final int SZ_ERROR_OUTPUT_EOF = -7;
+    public static final int SZ_ERROR_PARAM = -5;
+    public static final int SZ_ERROR_PROGRESS = -10;
+    public static final int SZ_ERROR_READ = -8;
+    public static final int SZ_ERROR_THREAD = -12;
+    public static final int SZ_ERROR_UNSUPPORTED = -4;
+    public static final int SZ_ERROR_WRITE = -9;
+    public static final int SZ_OK = 0;
+}

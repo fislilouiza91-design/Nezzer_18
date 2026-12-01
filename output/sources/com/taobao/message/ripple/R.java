@@ -1,0 +1,115 @@
+package com.taobao.message.ripple;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes5.dex */
+public final class R {
+
+    public static final class anim {
+        private anim() {
+        }
+    }
+
+    public static final class attr {
+        private attr() {
+        }
+    }
+
+    public static final class bool {
+        private bool() {
+        }
+    }
+
+    public static final class color {
+        private color() {
+        }
+    }
+
+    public static final class dimen {
+        private dimen() {
+        }
+    }
+
+    public static final class drawable {
+        private drawable() {
+        }
+    }
+
+    public static final class id {
+        private id() {
+        }
+    }
+
+    public static final class integer {
+        private integer() {
+        }
+    }
+
+    public static final class layout {
+        private layout() {
+        }
+    }
+
+    public static final class string {
+        private string() {
+        }
+    }
+
+    public static final class style {
+        private style() {
+        }
+    }
+
+    public static final class styleable {
+        static {
+            ActionBar = new int[]{2130968704, 2130968714, 2130968715, 2130968989, 2130968990, 2130968992, 2130968993, 2130968994, 2130968995, 2130969065, 2130969155, 2130969156, 2130969236, 2130969496, 2130969503, 2130969510, 2130969511, 2130969519, 2130969555, 2130969583, 2130969756, 2130969967, 2130970040, 2130970058, 2130970059, 2130970359, 2130970363, 2130970493, 2130970505};
+            ActionBarLayout = new int[]{android.R.attr.layout_gravity};
+            ActionMenuItemView = new int[]{android.R.attr.minWidth};
+            ActionMenuView = new int[0];
+            ActionMode = new int[]{2130968704, 2130968714, 2130968932, 2130969496, 2130970363, 2130970505};
+            ActivityChooserView = new int[]{2130969283, 2130969565};
+            AlertDialog = new int[]{android.R.attr.layout, 2130968839, 2130968840, 2130969737, 2130969738, 2130969963, 2130970259, 2130970261};
+            AnimatedStateListDrawableCompat = new int[]{android.R.attr.dither, android.R.attr.visible, android.R.attr.variablePadding, android.R.attr.constantSize, android.R.attr.enterFadeDuration, android.R.attr.exitFadeDuration};
+            AnimatedStateListDrawableItem = new int[]{android.R.attr.id, android.R.attr.drawable};
+            AnimatedStateListDrawableTransition = new int[]{android.R.attr.drawable, android.R.attr.toId, android.R.attr.fromId, android.R.attr.reversible};
+            AppCompatImageView = new int[]{android.R.attr.src, 2130970290, 2130970491, 2130970492};
+            AppCompatSeekBar = new int[]{android.R.attr.thumb, 2130970482, 2130970483, 2130970484};
+            AppCompatTextHelper = new int[]{android.R.attr.textAppearance, android.R.attr.drawableTop, android.R.attr.drawableBottom, android.R.attr.drawableLeft, android.R.attr.drawableRight, android.R.attr.drawableStart, android.R.attr.drawableEnd};
+            AppCompatTextView = new int[]{android.R.attr.textAppearance, 2130968696, 2130968697, 2130968698, 2130968699, 2130968700, 2130969197, 2130969200, 2130969201, 2130969204, 2130969208, 2130969209, 2130969210, 2130969211, 2130969239, 2130969399, 2130969428, 2130969437, 2130969613, 2130969728, 2130970411, 2130970458};
+            AppCompatTheme = new int[]{android.R.attr.windowIsFloating, android.R.attr.windowAnimationStyle, 2130968577, 2130968580, 2130968581, 2130968582, 2130968583, 2130968584, 2130968585, 2130968586, 2130968587, 2130968588, 2130968589, 2130968590, 2130968591, 2130968593, 2130968594, 2130968595, 2130968596, 2130968597, 2130968598, 2130968599, 2130968600, 2130968601, 2130968602, 2130968603, 2130968604, 2130968605, 2130968606, 2130968607, 2130968608, 2130968609, 2130968610, 2130968611, 2130968616, 2130968639, 2130968640, 2130968641, 2130968642, 2130968691, 2130968753, 2130968832, 2130968833, 2130968834, 2130968835, 2130968836, 2130968842, 2130968843, 2130968877, 2130968886, 2130968941, 2130968943, 2130968944, 2130968945, 2130968946, 2130968947, 2130968948, 2130968955, 2130968956, 2130968963, 2130969011, 2130969149, 2130969150, 2130969151, 2130969160, 2130969162, 2130969215, 2130969216, 2130969230, 2130969231, 2130969232, 2130969510, 2130969545, 2130969732, 2130969733, 2130969734, 2130969735, 2130969739, 2130969740, 2130969741, 2130969742, 2130969743, 2130969744, 2130969745, 2130969746, 2130969747, 2130970005, 2130970006, 2130970007, 2130970039, 2130970041, 2130970116, 2130970119, 2130970120, 2130970121, 2130970202, 2130970211, 2130970213, 2130970214, 2130970281, 2130970282, 2130970371, 2130970422, 2130970424, 2130970425, 2130970426, 2130970428, 2130970429, 2130970430, 2130970431, 2130970436, 2130970444, 2130970507, 2130970508, 2130970510, 2130970511, 2130970602, 2130970632, 2130970633, 2130970634, 2130970635, 2130970636, 2130970637, 2130970638, 2130970639, 2130970640, 2130970641};
+            ButtonBarLayout = new int[]{2130968646};
+            ColorStateListItem = new int[]{android.R.attr.color, android.R.attr.alpha, android.R.attr.lStar, 2130968647, 2130969604};
+            CompoundButton = new int[]{android.R.attr.button, 2130968837, 2130968844, 2130968845};
+            CoordinatorLayout = new int[]{2130969603, 2130970322};
+            CoordinatorLayout_Layout = new int[]{android.R.attr.layout_gravity, 2130969624, 2130969625, 2130969627, 2130969675, 2130969689, 2130969695};
+            DrawerArrowToggle = new int[]{2130968665, 2130968666, 2130968723, 2130968724, 2130968940, 2130969207, 2130969482, 2130969908, 2130970279, 2130970470, 2130970514};
+            FontFamily = new int[]{2130969429, 2130969430, 2130969431, 2130969432, 2130969433, 2130969434, 2130969435};
+            FontFamilyFont = new int[]{android.R.attr.font, android.R.attr.fontWeight, android.R.attr.fontStyle, android.R.attr.ttcIndex, android.R.attr.fontVariationSettings, 2130969427, 2130969436, 2130969437, 2130969438, 2130970544};
+            GradientColor = new int[]{android.R.attr.startColor, android.R.attr.endColor, android.R.attr.type, android.R.attr.centerX, android.R.attr.centerY, android.R.attr.gradientRadius, android.R.attr.tileMode, android.R.attr.centerColor, android.R.attr.startX, android.R.attr.startY, android.R.attr.endX, android.R.attr.endY};
+            GradientColorItem = new int[]{android.R.attr.color, android.R.attr.offset};
+            LinearLayoutCompat = new int[]{android.R.attr.gravity, android.R.attr.orientation, android.R.attr.baselineAligned, android.R.attr.baselineAlignedChildIndex, android.R.attr.weightSum, 2130969156, 2130969161, 2130969857, 2130970247};
+            LinearLayoutCompat_Layout = new int[]{android.R.attr.layout_gravity, android.R.attr.layout_width, android.R.attr.layout_height, android.R.attr.layout_weight};
+            ListPopupWindow = new int[]{android.R.attr.dropDownHorizontalOffset, android.R.attr.dropDownVerticalOffset};
+            MenuGroup = new int[]{android.R.attr.enabled, android.R.attr.id, android.R.attr.visible, android.R.attr.menuCategory, android.R.attr.orderInCategory, android.R.attr.checkableBehavior};
+            MenuItem = new int[]{android.R.attr.icon, android.R.attr.enabled, android.R.attr.id, android.R.attr.checked, android.R.attr.visible, android.R.attr.menuCategory, android.R.attr.orderInCategory, android.R.attr.title, android.R.attr.titleCondensed, android.R.attr.alphabeticShortcut, android.R.attr.numericShortcut, android.R.attr.checkable, android.R.attr.onClick, 2130968592, 2130968612, 2130968614, 2130968648, 2130968988, 2130969529, 2130969530, 2130969980, 2130970241, 2130970513};
+            MenuView = new int[]{android.R.attr.windowAnimationStyle, android.R.attr.itemTextAppearance, android.R.attr.horizontalDivider, android.R.attr.verticalDivider, android.R.attr.headerBackground, android.R.attr.itemBackground, android.R.attr.itemIconDisabledAlpha, 2130970046, 2130970357};
+            PopupWindow = new int[]{android.R.attr.popupBackground, android.R.attr.popupAnimationStyle, 2130969993};
+            PopupWindowBackgroundState = new int[]{2130970310};
+            RecycleListView = new int[]{2130969995, 2130970001};
+            SearchView = new int[]{android.R.attr.focusable, android.R.attr.maxWidth, android.R.attr.inputType, android.R.attr.imeOptions, 2130968925, 2130968980, 2130969142, 2130969484, 2130969534, 2130969618, 2130970111, 2130970112, 2130970200, 2130970201, 2130970358, 2130970367, 2130970604};
+            Spinner = new int[]{android.R.attr.entries, android.R.attr.popupBackground, android.R.attr.prompt, android.R.attr.dropDownWidth, 2130970040};
+            StateListDrawable = new int[]{android.R.attr.dither, android.R.attr.visible, android.R.attr.variablePadding, android.R.attr.constantSize, android.R.attr.enterFadeDuration, android.R.attr.exitFadeDuration};
+            StateListDrawableItem = new int[]{android.R.attr.drawable};
+            SwitchCompat = new int[]{android.R.attr.textOn, android.R.attr.textOff, android.R.attr.thumb, 2130970254, 2130970289, 2130970369, 2130970370, 2130970372, 2130970476, 2130970477, 2130970478, 2130970527, 2130970534, 2130970535};
+            TextAppearance = new int[]{android.R.attr.textSize, android.R.attr.typeface, android.R.attr.textStyle, android.R.attr.textColor, android.R.attr.textColorHint, android.R.attr.textColorLink, android.R.attr.shadowColor, android.R.attr.shadowDx, android.R.attr.shadowDy, android.R.attr.shadowRadius, android.R.attr.fontFamily, android.R.attr.textFontWeight, 2130969428, 2130969437, 2130970256, 2130970257, 2130970411, 2130970438, 2130970439, 2130970441, 2130970458, 2130970463, 2130970546};
+            Toolbar = new int[]{android.R.attr.gravity, android.R.attr.minHeight, 2130968838, 2130968933, 2130968935, 2130968989, 2130968990, 2130968992, 2130968993, 2130968994, 2130968995, 2130969756, 2130969757, 2130969828, 2130969858, 2130969964, 2130969965, 2130970040, 2130970359, 2130970361, 2130970362, 2130970493, 2130970497, 2130970498, 2130970499, 2130970500, 2130970501, 2130970502, 2130970503, 2130970504};
+            View = new int[]{android.R.attr.theme, android.R.attr.focusable, 2130969997, 2130970000, 2130970468};
+            ViewBackgroundHelper = new int[]{android.R.attr.background, 2130968716, 2130968717};
+            ViewStubCompat = new int[]{android.R.attr.id, android.R.attr.layout, android.R.attr.inflatedId};
+        }
+
+        private styleable() {
+        }
+    }
+
+    private R() {
+    }
+}

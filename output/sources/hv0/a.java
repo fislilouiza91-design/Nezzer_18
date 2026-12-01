@@ -1,0 +1,93 @@
+package hv0;
+
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import com.alibaba.surgeon.bridge.ISurgeon;
+import com.alibaba.surgeon.instrument.InstrumentAPI;
+import kotlin.jvm.internal.i;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes3.dex */
+public final class a extends BitmapDrawable {
+    private static transient /* synthetic */ ISurgeon $surgeonFlag;
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    @Nullable
+    public Drawable f55318a;
+
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    public float f55319b;
+
+    @Override // android.graphics.drawable.BitmapDrawable, android.graphics.drawable.Drawable
+    public final void draw(@NotNull Canvas canvas) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "1621797921")) {
+            iSurgeon.surgeon$dispatch("1621797921", new Object[]{this, canvas});
+            return;
+        }
+        i.f(canvas, "canvas");
+        Drawable drawable = this.f55318a;
+        if (drawable != null) {
+            canvas.save();
+            canvas.translate(0.0f, this.f55319b);
+            drawable.draw(canvas);
+            canvas.restore();
+        }
+    }
+
+    public final float getCanvasTranslateY() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "1252216473") ? ((Float) iSurgeon.surgeon$dispatch("1252216473", new Object[]{this})).floatValue() : this.f55319b;
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public final void setBounds(int i12, int i13, int i14, int i15) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "-86428821")) {
+            iSurgeon.surgeon$dispatch("-86428821", new Object[]{this, Integer.valueOf(i12), Integer.valueOf(i13), Integer.valueOf(i14), Integer.valueOf(i15)});
+            return;
+        }
+        Drawable drawable = this.f55318a;
+        if (drawable != null) {
+            drawable.setBounds(i12, i13, i14, i15);
+        }
+        super.setBounds(i12, i13, i14, i15);
+    }
+
+    public final void setCanvasTranslateY(float f12) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "-2078663357")) {
+            iSurgeon.surgeon$dispatch("-2078663357", new Object[]{this, Float.valueOf(f12)});
+        } else {
+            this.f55319b = f12;
+        }
+    }
+
+    public final void setDrawable(@NotNull Drawable drawable) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "-702153466")) {
+            iSurgeon.surgeon$dispatch("-702153466", new Object[]{this, drawable});
+        } else {
+            i.f(drawable, "drawable");
+            this.f55318a = drawable;
+        }
+    }
+
+    @Override // android.graphics.drawable.Drawable
+    public void setBounds(@NotNull Rect bounds) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "2035161614")) {
+            iSurgeon.surgeon$dispatch("2035161614", new Object[]{this, bounds});
+            return;
+        }
+        i.f(bounds, "bounds");
+        Drawable drawable = this.f55318a;
+        if (drawable != null) {
+            drawable.setBounds(bounds);
+        }
+        super.setBounds(bounds);
+    }
+}

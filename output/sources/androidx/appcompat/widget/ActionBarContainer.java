@@ -1,0 +1,341 @@
+package androidx.appcompat.widget;
+
+import android.content.Context;
+import android.content.res.TypedArray;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.view.ActionMode;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import androidx.annotation.RequiresApi;
+import androidx.annotation.RestrictTo;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.d1;
+import java.util.WeakHashMap;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes.dex */
+@RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
+public class ActionBarContainer extends FrameLayout {
+    private View mActionBarView;
+    Drawable mBackground;
+    private View mContextView;
+    private int mHeight;
+    boolean mIsSplit;
+    boolean mIsStacked;
+    private boolean mIsTransitioning;
+    Drawable mSplitBackground;
+    Drawable mStackedBackground;
+    private View mTabContainer;
+
+    @RequiresApi(21)
+    public static class Api21Impl {
+        private Api21Impl() {
+        }
+
+        public static void invalidateOutline(ActionBarContainer actionBarContainer) {
+            actionBarContainer.invalidateOutline();
+        }
+    }
+
+    public ActionBarContainer(Context context) {
+        this(context, null);
+    }
+
+    private int getMeasuredHeightWithMargins(View view) {
+        FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) view.getLayoutParams();
+        return view.getMeasuredHeight() + layoutParams.topMargin + layoutParams.bottomMargin;
+    }
+
+    private boolean isCollapsed(View view) {
+        return view == null || view.getVisibility() == 8 || view.getMeasuredHeight() == 0;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void drawableStateChanged() {
+        super.drawableStateChanged();
+        Drawable drawable = this.mBackground;
+        if (drawable != null && drawable.isStateful()) {
+            this.mBackground.setState(getDrawableState());
+        }
+        Drawable drawable2 = this.mStackedBackground;
+        if (drawable2 != null && drawable2.isStateful()) {
+            this.mStackedBackground.setState(getDrawableState());
+        }
+        Drawable drawable3 = this.mSplitBackground;
+        if (drawable3 == null || !drawable3.isStateful()) {
+            return;
+        }
+        this.mSplitBackground.setState(getDrawableState());
+    }
+
+    public View getTabContainer() {
+        return this.mTabContainer;
+    }
+
+    @Override // android.view.ViewGroup, android.view.View
+    public void jumpDrawablesToCurrentState() {
+        super.jumpDrawablesToCurrentState();
+        Drawable drawable = this.mBackground;
+        if (drawable != null) {
+            drawable.jumpToCurrentState();
+        }
+        Drawable drawable2 = this.mStackedBackground;
+        if (drawable2 != null) {
+            drawable2.jumpToCurrentState();
+        }
+        Drawable drawable3 = this.mSplitBackground;
+        if (drawable3 != null) {
+            drawable3.jumpToCurrentState();
+        }
+    }
+
+    @Override // android.view.View
+    public void onFinishInflate() {
+        super.onFinishInflate();
+        this.mActionBarView = findViewById(2131361908);
+        this.mContextView = findViewById(2131361919);
+    }
+
+    @Override // android.view.View
+    public boolean onHoverEvent(MotionEvent motionEvent) {
+        super.onHoverEvent(motionEvent);
+        return true;
+    }
+
+    @Override // android.view.ViewGroup
+    public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return this.mIsTransitioning || super.onInterceptTouchEvent(motionEvent);
+    }
+
+    @Override // android.widget.FrameLayout, android.view.ViewGroup, android.view.View
+    public void onLayout(boolean z12, int i12, int i13, int i14, int i15) {
+        Drawable drawable;
+        super.onLayout(z12, i12, i13, i14, i15);
+        View view = this.mTabContainer;
+        boolean z13 = true;
+        boolean z14 = false;
+        boolean z15 = (view == null || view.getVisibility() == 8) ? false : true;
+        if (view != null && view.getVisibility() != 8) {
+            int measuredHeight = getMeasuredHeight();
+            FrameLayout.LayoutParams layoutParams = (FrameLayout.LayoutParams) view.getLayoutParams();
+            int measuredHeight2 = measuredHeight - view.getMeasuredHeight();
+            int i16 = layoutParams.bottomMargin;
+            view.layout(i12, measuredHeight2 - i16, i14, measuredHeight - i16);
+        }
+        if (this.mIsSplit) {
+            Drawable drawable2 = this.mSplitBackground;
+            if (drawable2 != null) {
+                drawable2.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            } else {
+                z13 = false;
+            }
+        } else {
+            if (this.mBackground != null) {
+                if (this.mActionBarView.getVisibility() == 0) {
+                    this.mBackground.setBounds(this.mActionBarView.getLeft(), this.mActionBarView.getTop(), this.mActionBarView.getRight(), this.mActionBarView.getBottom());
+                } else {
+                    View view2 = this.mContextView;
+                    if (view2 == null || view2.getVisibility() != 0) {
+                        this.mBackground.setBounds(0, 0, 0, 0);
+                    } else {
+                        this.mBackground.setBounds(this.mContextView.getLeft(), this.mContextView.getTop(), this.mContextView.getRight(), this.mContextView.getBottom());
+                    }
+                }
+                z14 = true;
+            }
+            this.mIsStacked = z15;
+            if (!z15 || (drawable = this.mStackedBackground) == null) {
+                z13 = z14;
+            } else {
+                drawable.setBounds(view.getLeft(), view.getTop(), view.getRight(), view.getBottom());
+            }
+        }
+        if (z13) {
+            invalidate();
+        }
+    }
+
+    @Override // android.widget.FrameLayout, android.view.View
+    public void onMeasure(int i12, int i13) {
+        int measuredHeightWithMargins;
+        int i14;
+        if (this.mActionBarView == null && View.MeasureSpec.getMode(i13) == Integer.MIN_VALUE && (i14 = this.mHeight) >= 0) {
+            i13 = View.MeasureSpec.makeMeasureSpec(Math.min(i14, View.MeasureSpec.getSize(i13)), Integer.MIN_VALUE);
+        }
+        super.onMeasure(i12, i13);
+        if (this.mActionBarView == null) {
+            return;
+        }
+        int mode = View.MeasureSpec.getMode(i13);
+        View view = this.mTabContainer;
+        if (view == null || view.getVisibility() == 8 || mode == 1073741824) {
+            return;
+        }
+        if (isCollapsed(this.mActionBarView)) {
+            measuredHeightWithMargins = !isCollapsed(this.mContextView) ? getMeasuredHeightWithMargins(this.mContextView) : 0;
+        } else {
+            measuredHeightWithMargins = getMeasuredHeightWithMargins(this.mActionBarView);
+        }
+        setMeasuredDimension(getMeasuredWidth(), Math.min(measuredHeightWithMargins + getMeasuredHeightWithMargins(this.mTabContainer), mode == Integer.MIN_VALUE ? View.MeasureSpec.getSize(i13) : Integer.MAX_VALUE));
+    }
+
+    @Override // android.view.View
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        super.onTouchEvent(motionEvent);
+        return true;
+    }
+
+    public void setPrimaryBackground(Drawable drawable) {
+        Drawable drawable2 = this.mBackground;
+        if (drawable2 != null) {
+            drawable2.setCallback(null);
+            unscheduleDrawable(this.mBackground);
+        }
+        this.mBackground = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+            View view = this.mActionBarView;
+            if (view != null) {
+                this.mBackground.setBounds(view.getLeft(), this.mActionBarView.getTop(), this.mActionBarView.getRight(), this.mActionBarView.getBottom());
+            }
+        }
+        boolean z12 = false;
+        if (!this.mIsSplit ? !(this.mBackground != null || this.mStackedBackground != null) : this.mSplitBackground == null) {
+            z12 = true;
+        }
+        setWillNotDraw(z12);
+        invalidate();
+        Api21Impl.invalidateOutline(this);
+    }
+
+    public void setSplitBackground(Drawable drawable) {
+        Drawable drawable2;
+        Drawable drawable3 = this.mSplitBackground;
+        if (drawable3 != null) {
+            drawable3.setCallback(null);
+            unscheduleDrawable(this.mSplitBackground);
+        }
+        this.mSplitBackground = drawable;
+        boolean z12 = false;
+        if (drawable != null) {
+            drawable.setCallback(this);
+            if (this.mIsSplit && (drawable2 = this.mSplitBackground) != null) {
+                drawable2.setBounds(0, 0, getMeasuredWidth(), getMeasuredHeight());
+            }
+        }
+        if (!this.mIsSplit ? !(this.mBackground != null || this.mStackedBackground != null) : this.mSplitBackground == null) {
+            z12 = true;
+        }
+        setWillNotDraw(z12);
+        invalidate();
+        Api21Impl.invalidateOutline(this);
+    }
+
+    public void setStackedBackground(Drawable drawable) {
+        Drawable drawable2;
+        Drawable drawable3 = this.mStackedBackground;
+        if (drawable3 != null) {
+            drawable3.setCallback(null);
+            unscheduleDrawable(this.mStackedBackground);
+        }
+        this.mStackedBackground = drawable;
+        if (drawable != null) {
+            drawable.setCallback(this);
+            if (this.mIsStacked && (drawable2 = this.mStackedBackground) != null) {
+                drawable2.setBounds(this.mTabContainer.getLeft(), this.mTabContainer.getTop(), this.mTabContainer.getRight(), this.mTabContainer.getBottom());
+            }
+        }
+        boolean z12 = false;
+        if (!this.mIsSplit ? !(this.mBackground != null || this.mStackedBackground != null) : this.mSplitBackground == null) {
+            z12 = true;
+        }
+        setWillNotDraw(z12);
+        invalidate();
+        Api21Impl.invalidateOutline(this);
+    }
+
+    public void setTabContainer(ScrollingTabContainerView scrollingTabContainerView) {
+        View view = this.mTabContainer;
+        if (view != null) {
+            removeView(view);
+        }
+        this.mTabContainer = scrollingTabContainerView;
+        if (scrollingTabContainerView != null) {
+            addView(scrollingTabContainerView);
+            ViewGroup.LayoutParams layoutParams = scrollingTabContainerView.getLayoutParams();
+            layoutParams.width = -1;
+            layoutParams.height = -2;
+            scrollingTabContainerView.setAllowCollapse(false);
+        }
+    }
+
+    public void setTransitioning(boolean z12) {
+        this.mIsTransitioning = z12;
+        setDescendantFocusability(z12 ? 393216 : 262144);
+    }
+
+    @Override // android.view.View
+    public void setVisibility(int i12) {
+        super.setVisibility(i12);
+        boolean z12 = i12 == 0;
+        Drawable drawable = this.mBackground;
+        if (drawable != null) {
+            drawable.setVisible(z12, false);
+        }
+        Drawable drawable2 = this.mStackedBackground;
+        if (drawable2 != null) {
+            drawable2.setVisible(z12, false);
+        }
+        Drawable drawable3 = this.mSplitBackground;
+        if (drawable3 != null) {
+            drawable3.setVisible(z12, false);
+        }
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public ActionMode startActionModeForChild(View view, ActionMode.Callback callback) {
+        return null;
+    }
+
+    @Override // android.view.View
+    public boolean verifyDrawable(Drawable drawable) {
+        if (drawable == this.mBackground && !this.mIsSplit) {
+            return true;
+        }
+        if (drawable == this.mStackedBackground && this.mIsStacked) {
+            return true;
+        }
+        return (drawable == this.mSplitBackground && this.mIsSplit) || super.verifyDrawable(drawable);
+    }
+
+    public ActionBarContainer(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        ActionBarBackgroundDrawable actionBarBackgroundDrawable = new ActionBarBackgroundDrawable(this);
+        WeakHashMap<View, d1> weakHashMap = ViewCompat.f2417a;
+        ViewCompat.d.q(this, actionBarBackgroundDrawable);
+        TypedArray typedArrayObtainStyledAttributes = context.obtainStyledAttributes(attributeSet, com.aliexpress.app.d.f25008e);
+        boolean z12 = false;
+        this.mBackground = typedArrayObtainStyledAttributes.getDrawable(0);
+        this.mStackedBackground = typedArrayObtainStyledAttributes.getDrawable(2);
+        this.mHeight = typedArrayObtainStyledAttributes.getDimensionPixelSize(13, -1);
+        if (getId() == 2131366484) {
+            this.mIsSplit = true;
+            this.mSplitBackground = typedArrayObtainStyledAttributes.getDrawable(1);
+        }
+        typedArrayObtainStyledAttributes.recycle();
+        if (!this.mIsSplit ? !(this.mBackground != null || this.mStackedBackground != null) : this.mSplitBackground == null) {
+            z12 = true;
+        }
+        setWillNotDraw(z12);
+    }
+
+    @Override // android.view.ViewGroup, android.view.ViewParent
+    public ActionMode startActionModeForChild(View view, ActionMode.Callback callback, int i12) {
+        if (i12 != 0) {
+            return super.startActionModeForChild(view, callback, i12);
+        }
+        return null;
+    }
+}

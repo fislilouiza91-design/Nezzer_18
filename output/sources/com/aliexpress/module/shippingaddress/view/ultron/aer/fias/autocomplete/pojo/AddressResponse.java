@@ -1,0 +1,43 @@
+package com.aliexpress.module.shippingaddress.view.ultron.aer.fias.autocomplete.pojo;
+
+import com.alibaba.surgeon.bridge.ISurgeon;
+import com.alibaba.surgeon.instrument.InstrumentAPI;
+import java.util.List;
+import kotlin.Metadata;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes3.dex */
+@Metadata(bv = {1, 0, 3}, d1 = {"\u0000\"\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u000b\n\u0000\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010 \n\u0002\u0018\u0002\n\u0002\b\b\u0018\u00002\u00020\u0001B'\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\b\u0010\u0004\u001a\u0004\u0018\u00010\u0005\u0012\u000e\u0010\u0006\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007¢\u0006\u0002\u0010\tR\u0019\u0010\u0006\u001a\n\u0012\u0004\u0012\u00020\b\u0018\u00010\u0007¢\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0013\u0010\u0004\u001a\u0004\u0018\u00010\u0005¢\u0006\b\n\u0000\u001a\u0004\b\f\u0010\rR\u0011\u0010\u0002\u001a\u00020\u0003¢\u0006\b\n\u0000\u001a\u0004\b\u000e\u0010\u000f¨\u0006\u0010"}, d2 = {"Lcom/aliexpress/module/shippingaddress/view/ultron/aer/fias/autocomplete/pojo/AddressResponse;", "", "success", "", "msg", "", "data", "", "Lcom/aliexpress/module/shippingaddress/view/ultron/aer/fias/autocomplete/pojo/AddressAutoComplete;", "(ZLjava/lang/String;Ljava/util/List;)V", "getData", "()Ljava/util/List;", "getMsg", "()Ljava/lang/String;", "getSuccess", "()Z", "module-shipping-address_release"}, k = 1, mv = {1, 4, 2})
+public final class AddressResponse {
+    private static transient /* synthetic */ ISurgeon $surgeonFlag;
+
+    @Nullable
+    private final List<AddressAutoComplete> data;
+
+    @Nullable
+    private final String msg;
+    private final boolean success;
+
+    public AddressResponse(boolean z12, @Nullable String str, @Nullable List<AddressAutoComplete> list) {
+        this.success = z12;
+        this.msg = str;
+        this.data = list;
+    }
+
+    @Nullable
+    public final List<AddressAutoComplete> getData() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "-1201411779") ? (List) iSurgeon.surgeon$dispatch("-1201411779", new Object[]{this}) : this.data;
+    }
+
+    @Nullable
+    public final String getMsg() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "-373974773") ? (String) iSurgeon.surgeon$dispatch("-373974773", new Object[]{this}) : this.msg;
+    }
+
+    public final boolean getSuccess() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "-1267248137") ? ((Boolean) iSurgeon.surgeon$dispatch("-1267248137", new Object[]{this})).booleanValue() : this.success;
+    }
+}

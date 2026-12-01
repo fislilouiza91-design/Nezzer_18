@@ -1,0 +1,31 @@
+package com.aliexpress.android.aehome.ahe.aheevent.getcoupon;
+
+import android.text.TextUtils;
+import com.alibaba.surgeon.bridge.ISurgeon;
+import com.alibaba.surgeon.instrument.InstrumentAPI;
+import java.io.Serializable;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes2.dex */
+public class CouponCodeMsgMergeResult implements Serializable {
+    private static transient /* synthetic */ ISurgeon $surgeonFlag;
+    public String mergedErrorMsg;
+    public String mergedSuccessMsg;
+
+    public void setErrorMsg(String str) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "923010579")) {
+            iSurgeon.surgeon$dispatch("923010579", new Object[]{this, str});
+        } else if (TextUtils.isEmpty(this.mergedErrorMsg)) {
+            this.mergedErrorMsg = str;
+        }
+    }
+
+    public void setSuccessMsg(String str) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "-1768459314")) {
+            iSurgeon.surgeon$dispatch("-1768459314", new Object[]{this, str});
+        } else if (TextUtils.isEmpty(this.mergedSuccessMsg)) {
+            this.mergedSuccessMsg = str;
+        }
+    }
+}

@@ -1,0 +1,69 @@
+package au;
+
+import com.alibaba.surgeon.bridge.ISurgeon;
+import com.alibaba.surgeon.instrument.InstrumentAPI;
+import com.aliexpress.android.abtest.bucketing.expression.ExpressionException;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes2.dex */
+public final class h extends l {
+    private static transient /* synthetic */ ISurgeon $surgeonFlag;
+
+    @Override // au.l, au.a
+    public final boolean a(Object obj, Object obj2) throws ExpressionException {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "1504255909")) {
+            return ((Boolean) iSurgeon.surgeon$dispatch("1504255909", new Object[]{this, obj, obj2})).booleanValue();
+        }
+        if (obj == obj2 || obj == null || obj2 == null) {
+            return false;
+        }
+        return super.a(obj, obj2);
+    }
+
+    @Override // au.a
+    public final String b() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "758646331") ? (String) iSurgeon.surgeon$dispatch("758646331", new Object[]{this}) : "$lt";
+    }
+
+    @Override // au.l
+    public final boolean c(double d12, double d13) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "1785368813")) {
+            return ((Boolean) iSurgeon.surgeon$dispatch("1785368813", new Object[]{this, Double.valueOf(d12), Double.valueOf(d13)})).booleanValue();
+        }
+        return d12 < d13;
+    }
+
+    @Override // au.l
+    public final boolean d(long j12, long j13) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "1785553325")) {
+            return ((Boolean) iSurgeon.surgeon$dispatch("1785553325", new Object[]{this, Long.valueOf(j12), Long.valueOf(j13)})).booleanValue();
+        }
+        return j12 < j13;
+    }
+
+    @Override // au.l
+    public final boolean e(String str, String str2) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "446051329")) {
+            return ((Boolean) iSurgeon.surgeon$dispatch("446051329", new Object[]{this, str, str2})).booleanValue();
+        }
+        return str.compareTo(str2) < 0;
+    }
+
+    @Override // au.l
+    public final boolean f(BigDecimal bigDecimal, BigDecimal bigDecimal2) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "-1003157899") ? ((Boolean) iSurgeon.surgeon$dispatch("-1003157899", new Object[]{this, bigDecimal, bigDecimal2})).booleanValue() : j(bigDecimal.compareTo(bigDecimal2));
+    }
+
+    @Override // au.l
+    public final boolean g(BigInteger bigInteger, BigInteger bigInteger2) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "-550282213") ? ((Boolean) iSurgeon.surgeon$dispatch("-550282213", new Object[]{this, bigInteger, bigInteger2})).booleanValue() : j(bigInteger.compareTo(bigInteger2));
+    }
+}

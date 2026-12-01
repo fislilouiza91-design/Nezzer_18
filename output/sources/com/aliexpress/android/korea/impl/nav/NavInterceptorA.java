@@ -1,0 +1,29 @@
+package com.aliexpress.android.korea.impl.nav;
+
+import android.content.Context;
+import android.net.Uri;
+import android.taobao.windvane.webview.h;
+import com.alibaba.surgeon.bridge.ISurgeon;
+import com.alibaba.surgeon.instrument.InstrumentAPI;
+import gh0.a;
+import kotlin.Metadata;
+import kotlin.jvm.internal.i;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes2.dex */
+@Metadata(d1 = {"\u0000\f\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\u0018\u00002\u00020\u0001B\u0007¢\u0006\u0004\b\u0002\u0010\u0003¨\u0006\u0004"}, d2 = {"Lcom/aliexpress/android/korea/impl/nav/NavInterceptorA;", "Lgh0/a;", "<init>", "()V", "region-korea_release"}, k = 1, mv = {1, 4, 2})
+public final class NavInterceptorA implements a {
+    private static transient /* synthetic */ ISurgeon $surgeonFlag;
+
+    @Override // gh0.a
+    public final boolean a(@NotNull Context context, @Nullable h hVar, @NotNull String url, @Nullable Uri uri) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "1550686609")) {
+            return ((Boolean) iSurgeon.surgeon$dispatch("1550686609", new Object[]{this, context, hVar, url, uri})).booleanValue();
+        }
+        i.f(context, "context");
+        i.f(url, "url");
+        return false;
+    }
+}

@@ -1,0 +1,50 @@
+package com.twitter.sdk.android.core.services;
+
+import com.google.firebase.analytics.FirebaseAnalytics;
+import com.taobao.message.ripple.constant.RippleMonitorConstants;
+import com.twitter.sdk.android.core.models.f;
+import java.util.List;
+import retrofit2.b;
+import retrofit2.http.Field;
+import retrofit2.http.FormUrlEncoded;
+import retrofit2.http.GET;
+import retrofit2.http.POST;
+import retrofit2.http.Path;
+import retrofit2.http.Query;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes5.dex */
+public interface StatusesService {
+    @FormUrlEncoded
+    @POST("/1.1/statuses/destroy/{id}.json?tweet_mode=extended&include_cards=true&cards_platform=TwitterKit-13")
+    b<f> destroy(@Path("id") Long l12, @Field("trim_user") Boolean bool);
+
+    @GET("/1.1/statuses/home_timeline.json?tweet_mode=extended&include_cards=true&cards_platform=TwitterKit-13")
+    b<List<f>> homeTimeline(@Query(RippleMonitorConstants.MONITOR_MEASURE_DB_COST_COUNT) Integer num, @Query("since_id") Long l12, @Query("max_id") Long l13, @Query("trim_user") Boolean bool, @Query("exclude_replies") Boolean bool2, @Query("contributor_details") Boolean bool3, @Query("include_entities") Boolean bool4);
+
+    @GET("/1.1/statuses/lookup.json?tweet_mode=extended&include_cards=true&cards_platform=TwitterKit-13")
+    b<List<f>> lookup(@Query("id") String str, @Query("include_entities") Boolean bool, @Query("trim_user") Boolean bool2, @Query("map") Boolean bool3);
+
+    @GET("/1.1/statuses/mentions_timeline.json?tweet_mode=extended&include_cards=true&cards_platform=TwitterKit-13")
+    b<List<f>> mentionsTimeline(@Query(RippleMonitorConstants.MONITOR_MEASURE_DB_COST_COUNT) Integer num, @Query("since_id") Long l12, @Query("max_id") Long l13, @Query("trim_user") Boolean bool, @Query("contributor_details") Boolean bool2, @Query("include_entities") Boolean bool3);
+
+    @FormUrlEncoded
+    @POST("/1.1/statuses/retweet/{id}.json?tweet_mode=extended&include_cards=true&cards_platform=TwitterKit-13")
+    b<f> retweet(@Path("id") Long l12, @Field("trim_user") Boolean bool);
+
+    @GET("/1.1/statuses/retweets_of_me.json?tweet_mode=extended&include_cards=true&cards_platform=TwitterKit-13")
+    b<List<f>> retweetsOfMe(@Query(RippleMonitorConstants.MONITOR_MEASURE_DB_COST_COUNT) Integer num, @Query("since_id") Long l12, @Query("max_id") Long l13, @Query("trim_user") Boolean bool, @Query("include_entities") Boolean bool2, @Query("include_user_entities") Boolean bool3);
+
+    @GET("/1.1/statuses/show.json?tweet_mode=extended&include_cards=true&cards_platform=TwitterKit-13")
+    b<f> show(@Query("id") Long l12, @Query("trim_user") Boolean bool, @Query("include_my_retweet") Boolean bool2, @Query("include_entities") Boolean bool3);
+
+    @FormUrlEncoded
+    @POST("/1.1/statuses/unretweet/{id}.json?tweet_mode=extended&include_cards=true&cards_platform=TwitterKit-13")
+    b<f> unretweet(@Path("id") Long l12, @Field("trim_user") Boolean bool);
+
+    @FormUrlEncoded
+    @POST("/1.1/statuses/update.json?tweet_mode=extended&include_cards=true&cards_platform=TwitterKit-13")
+    b<f> update(@Field("status") String str, @Field("in_reply_to_status_id") Long l12, @Field("possibly_sensitive") Boolean bool, @Field("lat") Double d12, @Field("long") Double d13, @Field("place_id") String str2, @Field("display_coordinates") Boolean bool2, @Field("trim_user") Boolean bool3, @Field("media_ids") String str3);
+
+    @GET("/1.1/statuses/user_timeline.json?tweet_mode=extended&include_cards=true&cards_platform=TwitterKit-13")
+    b<List<f>> userTimeline(@Query("user_id") Long l12, @Query(FirebaseAnalytics.Param.SCREEN_NAME) String str, @Query(RippleMonitorConstants.MONITOR_MEASURE_DB_COST_COUNT) Integer num, @Query("since_id") Long l13, @Query("max_id") Long l14, @Query("trim_user") Boolean bool, @Query("exclude_replies") Boolean bool2, @Query("contributor_details") Boolean bool3, @Query("include_rts") Boolean bool4);
+}

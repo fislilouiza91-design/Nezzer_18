@@ -1,0 +1,163 @@
+package com.alibaba.mtl.appmonitor.model;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Iterator;
+import java.util.List;
+import ph.e;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes2.dex */
+public class DimensionSet implements Parcelable {
+    public static final Parcelable.Creator<DimensionSet> CREATOR = new Parcelable.Creator<DimensionSet>() { // from class: com.alibaba.mtl.appmonitor.model.DimensionSet.1
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // android.os.Parcelable.Creator
+        public DimensionSet createFromParcel(Parcel parcel) {
+            return DimensionSet.readFromParcel(parcel);
+        }
+
+        /* JADX WARN: Can't rename method to resolve collision */
+        @Override // android.os.Parcelable.Creator
+        public DimensionSet[] newArray(int i12) {
+            return new DimensionSet[i12];
+        }
+    };
+    private static final int INIT_SIZE = 3;
+    private static final String TAG = "DimensionSet";
+    private List<Dimension> dimensions = new ArrayList(3);
+
+    private DimensionSet() {
+    }
+
+    public static DimensionSet create() {
+        return new DimensionSet();
+    }
+
+    public static DimensionSet readFromParcel(Parcel parcel) {
+        DimensionSet dimensionSetCreate = create();
+        try {
+            Parcelable[] parcelableArray = parcel.readParcelableArray(DimensionSet.class.getClassLoader());
+            if (parcelableArray != null) {
+                if (dimensionSetCreate.dimensions == null) {
+                    dimensionSetCreate.dimensions = new ArrayList();
+                }
+                for (Parcelable parcelable : parcelableArray) {
+                    if (parcelable == null || !(parcelable instanceof Dimension)) {
+                        e.f(TAG, "parcelables[i]:", parcelable);
+                    } else {
+                        dimensionSetCreate.dimensions.add((Dimension) parcelable);
+                    }
+                }
+            }
+        } catch (Throwable th2) {
+            e.m(TAG, "[readFromParcel]", th2);
+        }
+        return dimensionSetCreate;
+    }
+
+    public DimensionSet addDimension(Dimension dimension) {
+        if (this.dimensions.contains(dimension)) {
+            return this;
+        }
+        this.dimensions.add(dimension);
+        return this;
+    }
+
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
+    }
+
+    public Dimension getDimension(String str) {
+        for (Dimension dimension : this.dimensions) {
+            if (dimension.getName().equals(str)) {
+                return dimension;
+            }
+        }
+        return null;
+    }
+
+    public List<Dimension> getDimensions() {
+        return this.dimensions;
+    }
+
+    public void setConstantValue(DimensionValueSet dimensionValueSet) {
+        List<Dimension> list = this.dimensions;
+        if (list == null || dimensionValueSet == null) {
+            return;
+        }
+        for (Dimension dimension : list) {
+            if (dimension.getConstantValue() != null && dimensionValueSet.getValue(dimension.getName()) == null) {
+                dimensionValueSet.setValue(dimension.getName(), dimension.getConstantValue());
+            }
+        }
+    }
+
+    public boolean valid(DimensionValueSet dimensionValueSet) {
+        List<Dimension> list = this.dimensions;
+        if (list == null) {
+            return true;
+        }
+        if (dimensionValueSet != null) {
+            Iterator<Dimension> it = list.iterator();
+            while (it.hasNext()) {
+                if (!dimensionValueSet.containValue(it.next().getName())) {
+                }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    @Override // android.os.Parcelable
+    public void writeToParcel(Parcel parcel, int i12) {
+        Dimension[] dimensionArr;
+        List<Dimension> list = this.dimensions;
+        if (list != null) {
+            try {
+                Object[] array = list.toArray();
+                if (array != null) {
+                    dimensionArr = new Dimension[array.length];
+                    for (int i13 = 0; i13 < array.length; i13++) {
+                        dimensionArr[i13] = (Dimension) array[i13];
+                    }
+                } else {
+                    dimensionArr = null;
+                }
+                parcel.writeParcelableArray(dimensionArr, i12);
+            } catch (Exception e12) {
+                e12.printStackTrace();
+            }
+        }
+    }
+
+    public static DimensionSet create(Collection<String> collection) {
+        DimensionSet dimensionSet = new DimensionSet();
+        if (collection != null) {
+            Iterator<String> it = collection.iterator();
+            while (it.hasNext()) {
+                dimensionSet.addDimension(new Dimension(it.next()));
+            }
+        }
+        return dimensionSet;
+    }
+
+    public DimensionSet addDimension(String str) {
+        return addDimension(new Dimension(str));
+    }
+
+    public static DimensionSet create(String[] strArr) {
+        DimensionSet dimensionSet = new DimensionSet();
+        if (strArr != null) {
+            for (String str : strArr) {
+                dimensionSet.addDimension(new Dimension(str));
+            }
+        }
+        return dimensionSet;
+    }
+
+    public DimensionSet addDimension(String str, String str2) {
+        return addDimension(new Dimension(str, str2));
+    }
+}

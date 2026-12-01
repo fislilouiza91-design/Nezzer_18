@@ -1,0 +1,12 @@
+package com.twitter.sdk.android.core;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes5.dex */
+public class TwitterException extends RuntimeException {
+    public TwitterException(String str) {
+        super(str);
+    }
+
+    public TwitterException(String str, Throwable th2) {
+        super(str, th2);
+    }
+}

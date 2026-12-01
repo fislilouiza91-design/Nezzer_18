@@ -1,0 +1,13 @@
+package com.google.android.material.internal;
+
+import androidx.annotation.RestrictTo;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes4.dex */
+@RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
+public final class f extends androidx.appcompat.view.menu.d {
+    @Override // androidx.appcompat.view.menu.b
+    public final void q(boolean z12) {
+        super.q(z12);
+        this.f1263z.q(z12);
+    }
+}

@@ -1,0 +1,69 @@
+package com.alibaba.felin.optional.pulltorefresh;
+
+import android.annotation.TargetApi;
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.View;
+import android.widget.GridView;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes.dex */
+public class PullToRefreshGridView extends PullToRefreshAdapterViewBase<GridView> {
+
+    public class a extends GridView implements com.alibaba.felin.optional.pulltorefresh.internal.a {
+        public a(Context context, AttributeSet attributeSet) {
+            super(context, attributeSet);
+        }
+
+        @Override // android.widget.AdapterView
+        public final void setEmptyView(View view) {
+            PullToRefreshGridView.this.setEmptyView(view);
+        }
+
+        @Override // com.alibaba.felin.optional.pulltorefresh.internal.a
+        public final void setEmptyViewInternal(View view) {
+            super.setEmptyView(view);
+        }
+    }
+
+    @TargetApi(9)
+    public final class b extends a {
+        public b(Context context, AttributeSet attributeSet) {
+            super(context, attributeSet);
+        }
+
+        @Override // android.view.View
+        public final boolean overScrollBy(int i12, int i13, int i14, int i15, int i16, int i17, int i18, int i19, boolean z12) {
+            boolean zOverScrollBy = super.overScrollBy(i12, i13, i14, i15, i16, i17, i18, i19, z12);
+            c.a(PullToRefreshGridView.this, i12, i14, i13, i15, 0, 0, 1.0f, z12);
+            return zOverScrollBy;
+        }
+    }
+
+    public PullToRefreshGridView(Context context) {
+        super(context);
+    }
+
+    @Override // com.alibaba.felin.optional.pulltorefresh.PullToRefreshBase
+    public final PullToRefreshBase.Orientation getPullToRefreshScrollDirection() {
+        return PullToRefreshBase.Orientation.VERTICAL;
+    }
+
+    public PullToRefreshGridView(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+    }
+
+    @Override // com.alibaba.felin.optional.pulltorefresh.PullToRefreshBase
+    public final GridView createRefreshableView(Context context, AttributeSet attributeSet) {
+        b bVar = new b(context, attributeSet);
+        bVar.setId(2131363708);
+        return bVar;
+    }
+
+    public PullToRefreshGridView(Context context, PullToRefreshBase.Mode mode) {
+        super(context, mode);
+    }
+
+    public PullToRefreshGridView(Context context, PullToRefreshBase.Mode mode, PullToRefreshBase.AnimationStyle animationStyle) {
+        super(context, mode, animationStyle);
+    }
+}
