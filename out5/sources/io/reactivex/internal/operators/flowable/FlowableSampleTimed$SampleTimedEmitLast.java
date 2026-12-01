@@ -1,0 +1,33 @@
+package io.reactivex.internal.operators.flowable;
+
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes5.dex */
+final class FlowableSampleTimed$SampleTimedEmitLast<T> extends FlowableSampleTimed$SampleTimedSubscriber<T> {
+    private static final long serialVersionUID = -7139995637533111443L;
+    final AtomicInteger wip;
+
+    public FlowableSampleTimed$SampleTimedEmitLast(oz1.c<? super T> cVar, long j, TimeUnit timeUnit, uu1.r rVar) {
+        super(cVar, j, timeUnit, rVar);
+        this.wip = new AtomicInteger(1);
+    }
+
+    @Override // io.reactivex.internal.operators.flowable.FlowableSampleTimed$SampleTimedSubscriber
+    public void complete() {
+        emit();
+        if (this.wip.decrementAndGet() == 0) {
+            this.downstream.onComplete();
+        }
+    }
+
+    @Override // java.lang.Runnable
+    public void run() {
+        if (this.wip.incrementAndGet() == 2) {
+            emit();
+            if (this.wip.decrementAndGet() == 0) {
+                this.downstream.onComplete();
+            }
+        }
+    }
+}

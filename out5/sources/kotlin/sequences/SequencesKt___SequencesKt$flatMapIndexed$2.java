@@ -1,0 +1,21 @@
+package kotlin.sequences;
+
+import java.util.Iterator;
+import kotlin.Metadata;
+import kotlin.jvm.internal.FunctionReferenceImpl;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes5.dex */
+@Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
+final /* synthetic */ class SequencesKt___SequencesKt$flatMapIndexed$2 extends FunctionReferenceImpl implements kv1.l<i<Object>, Iterator<Object>> {
+    public static final SequencesKt___SequencesKt$flatMapIndexed$2 INSTANCE = new SequencesKt___SequencesKt$flatMapIndexed$2();
+
+    public SequencesKt___SequencesKt$flatMapIndexed$2() {
+        super(1, i.class, "iterator", "iterator()Ljava/util/Iterator;", 0);
+    }
+
+    @Override // kv1.l
+    public final Iterator<Object> invoke(i<Object> p0) {
+        kotlin.jvm.internal.i.f(p0, "p0");
+        return p0.iterator();
+    }
+}

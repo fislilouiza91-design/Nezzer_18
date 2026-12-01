@@ -1,0 +1,108 @@
+package io.reactivex.internal.operators.flowable;
+
+import java.util.Iterator;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes5.dex */
+final class FlowableFromIterable$IteratorConditionalSubscription<T> extends FlowableFromIterable$BaseRangeSubscription<T> {
+    private static final long serialVersionUID = -6022804456014692607L;
+    final av1.a<? super T> downstream;
+
+    public FlowableFromIterable$IteratorConditionalSubscription(av1.a<? super T> aVar, Iterator<? extends T> it) {
+        super(it);
+        this.downstream = aVar;
+    }
+
+    @Override // io.reactivex.internal.operators.flowable.FlowableFromIterable$BaseRangeSubscription
+    public void fastPath() {
+        Iterator<? extends T> it = this.it;
+        av1.a<? super T> aVar = this.downstream;
+        while (!this.cancelled) {
+            try {
+                T next = it.next();
+                if (this.cancelled) {
+                    return;
+                }
+                if (next == null) {
+                    aVar.onError(new NullPointerException("Iterator.next() returned a null value"));
+                    return;
+                }
+                aVar.tryOnNext(next);
+                if (this.cancelled) {
+                    return;
+                }
+                try {
+                    if (!it.hasNext()) {
+                        if (this.cancelled) {
+                            return;
+                        }
+                        aVar.onComplete();
+                        return;
+                    }
+                } catch (Throwable th) {
+                    io.reactivex.exceptions.a.a(th);
+                    aVar.onError(th);
+                    return;
+                }
+            } catch (Throwable th2) {
+                io.reactivex.exceptions.a.a(th2);
+                aVar.onError(th2);
+                return;
+            }
+        }
+    }
+
+    @Override // io.reactivex.internal.operators.flowable.FlowableFromIterable$BaseRangeSubscription
+    public void slowPath(long j) {
+        Iterator<? extends T> it = this.it;
+        av1.a<? super T> aVar = this.downstream;
+        do {
+            long j2 = 0;
+            while (true) {
+                if (j2 == j) {
+                    j = get();
+                    if (j2 == j) {
+                        break;
+                    }
+                } else {
+                    if (this.cancelled) {
+                        return;
+                    }
+                    try {
+                        T next = it.next();
+                        if (this.cancelled) {
+                            return;
+                        }
+                        if (next == null) {
+                            aVar.onError(new NullPointerException("Iterator.next() returned a null value"));
+                            return;
+                        }
+                        boolean zTryOnNext = aVar.tryOnNext(next);
+                        if (this.cancelled) {
+                            return;
+                        }
+                        try {
+                            if (!it.hasNext()) {
+                                if (this.cancelled) {
+                                    return;
+                                }
+                                aVar.onComplete();
+                                return;
+                            } else if (zTryOnNext) {
+                                j2++;
+                            }
+                        } catch (Throwable th) {
+                            io.reactivex.exceptions.a.a(th);
+                            aVar.onError(th);
+                            return;
+                        }
+                    } catch (Throwable th2) {
+                        io.reactivex.exceptions.a.a(th2);
+                        aVar.onError(th2);
+                        return;
+                    }
+                }
+            }
+            j = addAndGet(-j2);
+        } while (j != 0);
+    }
+}

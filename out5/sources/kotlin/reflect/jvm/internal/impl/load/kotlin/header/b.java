@@ -1,0 +1,20 @@
+package kotlin.reflect.jvm.internal.impl.load.kotlin.header;
+
+import org.jetbrains.annotations.NotNull;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes5.dex */
+public final class b extends a.AbstractC0097a {
+    public final /* synthetic */ a.b b;
+
+    public b(a.b bVar) {
+        this.b = bVar;
+    }
+
+    @Override // kotlin.reflect.jvm.internal.impl.load.kotlin.header.a.AbstractC0097a
+    public final void f(@NotNull String[] strArr) {
+        if (strArr == null) {
+            throw new IllegalArgumentException("Argument for @NotNull parameter 'result' of kotlin/reflect/jvm/internal/impl/load/kotlin/header/ReadKotlinClassHeaderAnnotationVisitor$KotlinMetadataArgumentVisitor$1.visitEnd must not be null");
+        }
+        a.this.d = strArr;
+    }
+}

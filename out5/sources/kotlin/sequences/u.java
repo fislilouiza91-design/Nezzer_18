@@ -1,0 +1,19 @@
+package kotlin.sequences;
+
+import java.util.Iterator;
+import kotlin.jvm.internal.SourceDebugExtension;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes5.dex */
+@SourceDebugExtension({"SMAP\nIterables.kt\nKotlin\n*S Kotlin\n*F\n+ 1 Iterables.kt\nkotlin/collections/CollectionsKt__IterablesKt$Iterable$1\n+ 2 _Sequences.kt\nkotlin/sequences/SequencesKt___SequencesKt\n*L\n1#1,17:1\n3033#2:18\n*E\n"})
+public final class u implements Iterable<Object>, lv1.a {
+    public final /* synthetic */ i a;
+
+    public u(i iVar) {
+        this.a = iVar;
+    }
+
+    @Override // java.lang.Iterable
+    public final Iterator<Object> iterator() {
+        return this.a.iterator();
+    }
+}

@@ -1,0 +1,80 @@
+package com.taobao.windvane.extra.ut;
+
+import android.text.TextUtils;
+import c1.n;
+import c1.p;
+import com.alibaba.motu.crashreporter.IUTCrashCaughtListener;
+import java.util.HashMap;
+import java.util.LinkedList;
+import java.util.Map;
+import z0.a;
+import z0.b;
+import z0.c;
+import z0.d;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes5.dex */
+public class UTCrashCaughtListner implements IUTCrashCaughtListener {
+    public static String wv_currentStatus = "0";
+    private LinkedList mUrlList = null;
+    private String wv_currentUrl = "";
+
+    public class PageStartWVEventListener implements b {
+        public PageStartWVEventListener() {
+        }
+
+        public c onEvent(int i, a aVar, Object... objArr) {
+            String str;
+            if (i != 1001) {
+                switch (i) {
+                    case 3001:
+                    case 3003:
+                        UTCrashCaughtListner.wv_currentStatus = "1";
+                        break;
+                    case 3002:
+                        UTCrashCaughtListner.wv_currentStatus = "0";
+                        break;
+                }
+                return null;
+            }
+            if (aVar != null && (str = aVar.b) != null) {
+                if (UTCrashCaughtListner.this.mUrlList != null) {
+                    if (UTCrashCaughtListner.this.mUrlList.size() > 9) {
+                        UTCrashCaughtListner.this.mUrlList.removeFirst();
+                    }
+                    UTCrashCaughtListner.this.mUrlList.addLast(str);
+                }
+                UTCrashCaughtListner.this.wv_currentUrl = str;
+                n.i();
+            }
+            UTCrashCaughtListner.wv_currentStatus = "2";
+            return null;
+        }
+    }
+
+    public UTCrashCaughtListner() {
+        init();
+    }
+
+    private void init() {
+        this.mUrlList = new LinkedList();
+        d.c().a(new PageStartWVEventListener());
+    }
+
+    public Map<String, Object> onCrashCaught(Thread thread, Throwable th) {
+        int size = this.mUrlList.size();
+        if (this.mUrlList == null || size < 1) {
+            return null;
+        }
+        for (int i = 3; i < size; i++) {
+            String str = (String) this.mUrlList.get(i);
+            if (!TextUtils.isEmpty(str)) {
+                this.mUrlList.set(i, p.c(str));
+            }
+        }
+        HashMap map = new HashMap();
+        map.put("crash_url_list", this.mUrlList.toString());
+        map.put("wv_currentUrl", this.wv_currentUrl);
+        map.put("wv_currentStatus", wv_currentStatus);
+        return map;
+    }
+}

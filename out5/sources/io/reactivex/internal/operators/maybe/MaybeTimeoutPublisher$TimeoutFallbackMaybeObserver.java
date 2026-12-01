@@ -1,0 +1,35 @@
+package io.reactivex.internal.operators.maybe;
+
+import io.reactivex.internal.disposables.DisposableHelper;
+import java.util.concurrent.atomic.AtomicReference;
+import uu1.i;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes5.dex */
+final class MaybeTimeoutPublisher$TimeoutFallbackMaybeObserver<T> extends AtomicReference<io.reactivex.disposables.b> implements i<T> {
+    private static final long serialVersionUID = 8663801314800248617L;
+    final i<? super T> downstream;
+
+    public MaybeTimeoutPublisher$TimeoutFallbackMaybeObserver(i<? super T> iVar) {
+        this.downstream = iVar;
+    }
+
+    @Override // uu1.i
+    public void onComplete() {
+        this.downstream.onComplete();
+    }
+
+    @Override // uu1.i
+    public void onError(Throwable th) {
+        this.downstream.onError(th);
+    }
+
+    @Override // uu1.i
+    public void onSubscribe(io.reactivex.disposables.b bVar) {
+        DisposableHelper.setOnce(this, bVar);
+    }
+
+    @Override // uu1.i
+    public void onSuccess(T t) {
+        this.downstream.onSuccess(t);
+    }
+}
