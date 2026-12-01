@@ -1,0 +1,110 @@
+package androidx.p004work.multiprocess;
+
+import android.content.ComponentName;
+import android.content.Context;
+import android.os.RemoteException;
+import android.text.TextUtils;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.p004work.Data;
+import androidx.p004work.ListenableWorker;
+import androidx.p004work.Logger;
+import androidx.p004work.WorkerParameters;
+import androidx.p004work.impl.WorkManagerImpl;
+import androidx.p004work.impl.model.WorkSpec;
+import androidx.p004work.impl.utils.SerialExecutor;
+import androidx.p004work.impl.utils.futures.SettableFuture;
+import androidx.p004work.multiprocess.parcelable.ParcelConverters;
+import androidx.p004work.multiprocess.parcelable.ParcelableRemoteWorkRequest;
+import androidx.p004work.multiprocess.parcelable.ParcelableResult;
+import androidx.p004work.multiprocess.parcelable.ParcelableWorkerParameters;
+import java.util.concurrent.Executor;
+import yj1.a;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes.dex */
+public abstract class RemoteListenableWorker extends ListenableWorker {
+    public static final String ARGUMENT_CLASS_NAME = "androidx.work.impl.workers.RemoteListenableWorker.ARGUMENT_CLASS_NAME";
+    public static final String ARGUMENT_PACKAGE_NAME = "androidx.work.impl.workers.RemoteListenableWorker.ARGUMENT_PACKAGE_NAME";
+    static final String TAG = Logger.tagWithPrefix("RemoteListenableWorker");
+    final ListenableWorkerImplClient mClient;
+
+    @Nullable
+    private ComponentName mComponentName;
+    final Executor mExecutor;
+    final WorkManagerImpl mWorkManager;
+
+    @Nullable
+    String mWorkerClassName;
+    final WorkerParameters mWorkerParameters;
+
+    public RemoteListenableWorker(@NonNull Context context, @NonNull WorkerParameters workerParameters) {
+        super(context, workerParameters);
+        this.mWorkerParameters = workerParameters;
+        WorkManagerImpl workManagerImpl = WorkManagerImpl.getInstance(context);
+        this.mWorkManager = workManagerImpl;
+        SerialExecutor backgroundExecutor = workManagerImpl.getWorkTaskExecutor().getBackgroundExecutor();
+        this.mExecutor = backgroundExecutor;
+        this.mClient = new ListenableWorkerImplClient(getApplicationContext(), backgroundExecutor);
+    }
+
+    @Override // androidx.p004work.ListenableWorker
+    public void onStopped() {
+        super.onStopped();
+        ComponentName componentName = this.mComponentName;
+        if (componentName != null) {
+            this.mClient.execute(componentName, new RemoteDispatcher<IListenableWorkerImpl>() { // from class: androidx.work.multiprocess.RemoteListenableWorker.3
+                @Override // androidx.p004work.multiprocess.RemoteDispatcher
+                public void execute(@NonNull IListenableWorkerImpl iListenableWorkerImpl, @NonNull IWorkManagerImplCallback iWorkManagerImplCallback) throws RemoteException {
+                    iListenableWorkerImpl.interrupt(ParcelConverters.marshall(new ParcelableWorkerParameters(RemoteListenableWorker.this.mWorkerParameters)), iWorkManagerImplCallback);
+                }
+            });
+        }
+    }
+
+    @Override // androidx.p004work.ListenableWorker
+    @NonNull
+    public a<Void> setProgressAsync(@NonNull Data data) {
+        return RemoteWorkManager.getInstance(getApplicationContext()).setProgress(getId(), data);
+    }
+
+    @NonNull
+    public abstract a<ListenableWorker.Result> startRemoteWork();
+
+    @Override // androidx.p004work.ListenableWorker
+    @NonNull
+    public final a<ListenableWorker.Result> startWork() {
+        SettableFuture settableFutureCreate = SettableFuture.create();
+        Data inputData = getInputData();
+        final String string = this.mWorkerParameters.getId().toString();
+        String string2 = inputData.getString(ARGUMENT_PACKAGE_NAME);
+        String string3 = inputData.getString(ARGUMENT_CLASS_NAME);
+        if (TextUtils.isEmpty(string2)) {
+            Logger.get().error(TAG, "Need to specify a package name for the Remote Service.", new Throwable[0]);
+            settableFutureCreate.setException(new IllegalArgumentException("Need to specify a package name for the Remote Service."));
+            return settableFutureCreate;
+        }
+        if (TextUtils.isEmpty(string3)) {
+            Logger.get().error(TAG, "Need to specify a class name for the Remote Service.", new Throwable[0]);
+            settableFutureCreate.setException(new IllegalArgumentException("Need to specify a class name for the Remote Service."));
+            return settableFutureCreate;
+        }
+        ComponentName componentName = new ComponentName(string2, string3);
+        this.mComponentName = componentName;
+        return RemoteClientUtils.map(this.mClient.execute(componentName, new RemoteDispatcher<IListenableWorkerImpl>() { // from class: androidx.work.multiprocess.RemoteListenableWorker.1
+            @Override // androidx.p004work.multiprocess.RemoteDispatcher
+            public void execute(@NonNull IListenableWorkerImpl iListenableWorkerImpl, @NonNull IWorkManagerImplCallback iWorkManagerImplCallback) throws RemoteException {
+                WorkSpec workSpec = RemoteListenableWorker.this.mWorkManager.getWorkDatabase().workSpecDao().getWorkSpec(string);
+                RemoteListenableWorker.this.mWorkerClassName = workSpec.workerClassName;
+                iListenableWorkerImpl.startWork(ParcelConverters.marshall(new ParcelableRemoteWorkRequest(workSpec.workerClassName, RemoteListenableWorker.this.mWorkerParameters)), iWorkManagerImplCallback);
+            }
+        }), new h1.a<byte[], ListenableWorker.Result>() { // from class: androidx.work.multiprocess.RemoteListenableWorker.2
+            @Override // h1.a
+            public ListenableWorker.Result apply(byte[] bArr) {
+                ParcelableResult parcelableResult = (ParcelableResult) ParcelConverters.unmarshall(bArr, ParcelableResult.CREATOR);
+                Logger.get().debug(RemoteListenableWorker.TAG, "Cleaning up", new Throwable[0]);
+                RemoteListenableWorker.this.mClient.unbindService();
+                return parcelableResult.getResult();
+            }
+        }, this.mExecutor);
+    }
+}

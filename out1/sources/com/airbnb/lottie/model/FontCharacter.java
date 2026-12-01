@@ -1,0 +1,50 @@
+package com.airbnb.lottie.model;
+
+import androidx.annotation.RestrictTo;
+import androidx.credentials.d1;
+import com.airbnb.lottie.model.content.ShapeGroup;
+import java.util.List;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes.dex */
+@RestrictTo({RestrictTo.Scope.LIBRARY})
+public class FontCharacter {
+    private final char character;
+    private final String fontFamily;
+    private final List<ShapeGroup> shapes;
+    private final double size;
+    private final String style;
+    private final double width;
+
+    public FontCharacter(List<ShapeGroup> list, char c10, double d10, double d11, String str, String str2) {
+        this.shapes = list;
+        this.character = c10;
+        this.size = d10;
+        this.width = d11;
+        this.style = str;
+        this.fontFamily = str2;
+    }
+
+    public static int hashFor(char c10, String str, String str2) {
+        return str2.hashCode() + d1.a(c10 * 31, 31, str);
+    }
+
+    public List<ShapeGroup> getShapes() {
+        return this.shapes;
+    }
+
+    public double getSize() {
+        return this.size;
+    }
+
+    public String getStyle() {
+        return this.style;
+    }
+
+    public double getWidth() {
+        return this.width;
+    }
+
+    public int hashCode() {
+        return hashFor(this.character, this.fontFamily, this.style);
+    }
+}

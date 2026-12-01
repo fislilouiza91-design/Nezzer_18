@@ -1,0 +1,36 @@
+package com.aidc.immortal;
+
+import android.os.Build;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes.dex */
+public final class f implements Runnable {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public final /* synthetic */ String[] f6264a;
+
+    public f(String[] strArr) {
+        this.f6264a = strArr;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        try {
+            String strA = k.a();
+            DaemonParams daemonParams = new DaemonParams();
+            daemonParams.fileList = this.f6264a;
+            daemonParams.processName = strA;
+            daemonParams.tmpDirPath = b.f6251a;
+            if (strA.endsWith(":channel")) {
+                daemonParams.contentUri = b.f6254d;
+            } else if (strA.endsWith(":tool")) {
+                daemonParams.contentUri = b.f6256f;
+            } else if (strA.endsWith(":support")) {
+                daemonParams.contentUri = b.f6255e;
+            }
+            daemonParams.apiLevel = Build.VERSION.SDK_INT;
+            DaemonEntry.main(new String[]{daemonParams.toString()});
+        } catch (Throwable th2) {
+            KLog.d("e", "start process main error", th2, new Object[0]);
+        }
+    }
+}

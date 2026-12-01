@@ -1,0 +1,18 @@
+package android.taobao.windvane.config;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes.dex */
+public interface WVConfigUpdateCallback {
+
+    public enum CONFIG_UPDATE_STATUS {
+        SUCCESS,
+        UPDATE_DISABLED,
+        UPDATE_CANCELED,
+        NULL_DATA,
+        ENCODING_ERROR,
+        NOT_AVAIABLE,
+        NO_VERSION,
+        UNKNOWN_ERROR,
+        UPDATE_COUNT_LIMIT,
+        NETWORK_NOT_SUPPORT
+    }
+}

@@ -1,0 +1,101 @@
+package com.alibaba.felin.core.pager;
+
+import android.content.Context;
+import android.graphics.PointF;
+import android.util.AttributeSet;
+import android.view.MotionEvent;
+import android.view.ViewConfiguration;
+import androidx.core.view.t0;
+import java.lang.reflect.Method;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes.dex */
+public class FelinChildViewPager extends ViewPagerFixed {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    public final int f9771a;
+
+    /* JADX INFO: renamed from: b, reason: collision with root package name */
+    public Boolean f9772b;
+    PointF curP;
+    PointF downP;
+    a onSingleTouchListener;
+
+    public interface a {
+    }
+
+    public FelinChildViewPager(Context context, AttributeSet attributeSet) {
+        super(context, attributeSet);
+        this.downP = new PointF();
+        this.curP = new PointF();
+        this.f9772b = Boolean.TRUE;
+        ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+        Method method = t0.f1977a;
+        int scaledPagingTouchSlop = viewConfiguration.getScaledPagingTouchSlop();
+        this.f9771a = scaledPagingTouchSlop * scaledPagingTouchSlop;
+    }
+
+    public a getSinleTouchListener() {
+        return null;
+    }
+
+    @Override // com.alibaba.felin.core.pager.ViewPagerFixed, androidx.viewpager.widget.ViewPager, android.view.ViewGroup
+    public boolean onInterceptTouchEvent(MotionEvent motionEvent) {
+        return true;
+    }
+
+    public void onSingleTouch() {
+    }
+
+    @Override // com.alibaba.felin.core.pager.ViewPagerFixed, androidx.viewpager.widget.ViewPager, android.view.View
+    public boolean onTouchEvent(MotionEvent motionEvent) {
+        try {
+            this.curP.x = motionEvent.getX();
+            this.curP.y = motionEvent.getY();
+            if (motionEvent.getAction() == 0) {
+                this.f9772b = Boolean.TRUE;
+                this.downP.x = motionEvent.getX();
+                this.downP.y = motionEvent.getY();
+                getParent().requestDisallowInterceptTouchEvent(true);
+            }
+            if (motionEvent.getAction() == 2) {
+                PointF pointF = this.curP;
+                float f10 = pointF.x;
+                PointF pointF2 = this.downP;
+                int i10 = (int) (f10 - pointF2.x);
+                int i11 = (int) (pointF.y - pointF2.y);
+                if ((i11 * i11) + (i10 * i10) > this.f9771a) {
+                    this.f9772b = Boolean.FALSE;
+                    if (Math.abs(i10) < Math.abs(i11)) {
+                        getParent().requestDisallowInterceptTouchEvent(false);
+                    } else {
+                        getParent().requestDisallowInterceptTouchEvent(true);
+                    }
+                }
+            }
+            if (motionEvent.getAction() == 1 && this.f9772b.booleanValue()) {
+                onSingleTouch();
+                return true;
+            }
+        } catch (IllegalArgumentException unused) {
+        }
+        try {
+            return super.onTouchEvent(motionEvent);
+        } catch (IllegalArgumentException unused2) {
+            return false;
+        }
+    }
+
+    public void setOnSingleTouchListener(a aVar) {
+    }
+
+    public FelinChildViewPager(Context context) {
+        super(context);
+        this.downP = new PointF();
+        this.curP = new PointF();
+        this.f9772b = Boolean.TRUE;
+        ViewConfiguration viewConfiguration = ViewConfiguration.get(context);
+        Method method = t0.f1977a;
+        int scaledPagingTouchSlop = viewConfiguration.getScaledPagingTouchSlop();
+        this.f9771a = scaledPagingTouchSlop * scaledPagingTouchSlop;
+    }
+}

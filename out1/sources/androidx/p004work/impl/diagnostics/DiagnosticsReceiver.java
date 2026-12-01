@@ -1,0 +1,32 @@
+package androidx.p004work.impl.diagnostics;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.annotation.RestrictTo;
+import androidx.p004work.ListenableWorker;
+import androidx.p004work.Logger;
+import androidx.p004work.OneTimeWorkRequest;
+import androidx.p004work.WorkManager;
+import androidx.p004work.impl.workers.DiagnosticsWorker;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes.dex */
+@RestrictTo({RestrictTo.Scope.LIBRARY_GROUP})
+public class DiagnosticsReceiver extends BroadcastReceiver {
+    private static final String TAG = Logger.tagWithPrefix("DiagnosticsRcvr");
+
+    @Override // android.content.BroadcastReceiver
+    public void onReceive(@NonNull Context context, @Nullable Intent intent) {
+        if (intent == null) {
+            return;
+        }
+        Logger.get().debug(TAG, "Requesting diagnostics", new Throwable[0]);
+        try {
+            WorkManager.getInstance(context).enqueue(OneTimeWorkRequest.from((Class<? extends ListenableWorker>) DiagnosticsWorker.class));
+        } catch (IllegalStateException e10) {
+            Logger.get().error(TAG, "WorkManager is not initialized", e10);
+        }
+    }
+}

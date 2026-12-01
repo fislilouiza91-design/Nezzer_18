@@ -1,0 +1,5 @@
+package androidx.emoji2.text;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes.dex */
+public final /* synthetic */ class r {
+}

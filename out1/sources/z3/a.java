@@ -1,0 +1,7 @@
+package z3;
+
+import anetwork.channel.aidl.adapter.b;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes.dex */
+public final class a extends b {
+}
