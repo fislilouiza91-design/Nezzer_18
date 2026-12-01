@@ -1,0 +1,150 @@
+package gy;
+
+import com.alibaba.surgeon.bridge.ISurgeon;
+import com.alibaba.surgeon.instrument.InstrumentAPI;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes2.dex */
+public final class l {
+    private static transient /* synthetic */ ISurgeon $surgeonFlag;
+
+    @Nullable
+    public final String a;
+
+    @Nullable
+    public final String b;
+
+    @Nullable
+    public final String c;
+
+    @Nullable
+    public final j d;
+
+    @Nullable
+    public final k e;
+    public final boolean f;
+    public final boolean g;
+
+    public l(@Nullable String str, @Nullable String str2, @Nullable String str3, @Nullable j jVar, @Nullable k kVar, boolean z, boolean z2) {
+        this.a = str;
+        this.b = str2;
+        this.c = str3;
+        this.d = jVar;
+        this.e = kVar;
+        this.f = z;
+        this.g = z2;
+    }
+
+    public static l a(l lVar) {
+        String str = lVar.a;
+        String str2 = lVar.b;
+        String str3 = lVar.c;
+        j jVar = lVar.d;
+        k kVar = lVar.e;
+        boolean z = lVar.g;
+        lVar.getClass();
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "-1787550011") ? (l) iSurgeon.surgeon$dispatch("-1787550011", new Object[]{lVar, str, str2, str3, jVar, kVar, true, Boolean.valueOf(z)}) : new l(str, str2, str3, jVar, kVar, true, z);
+    }
+
+    public final boolean b() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "-488252070") ? ((Boolean) iSurgeon.surgeon$dispatch("-488252070", new Object[]{this})).booleanValue() : this.f;
+    }
+
+    @Nullable
+    public final j c() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "102224456") ? (j) iSurgeon.surgeon$dispatch("102224456", new Object[]{this}) : this.d;
+    }
+
+    @Nullable
+    public final String d() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "1620821126") ? (String) iSurgeon.surgeon$dispatch("1620821126", new Object[]{this}) : this.b;
+    }
+
+    @Nullable
+    public final String e() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "-2015260325") ? (String) iSurgeon.surgeon$dispatch("-2015260325", new Object[]{this}) : this.a;
+    }
+
+    public final boolean equals(@Nullable Object obj) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "-1275662216")) {
+            return ((Boolean) iSurgeon.surgeon$dispatch("-1275662216", new Object[]{this, obj})).booleanValue();
+        }
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof l)) {
+            return false;
+        }
+        l lVar = (l) obj;
+        return kotlin.jvm.internal.i.a(this.a, lVar.a) && kotlin.jvm.internal.i.a(this.b, lVar.b) && kotlin.jvm.internal.i.a(this.c, lVar.c) && kotlin.jvm.internal.i.a(this.d, lVar.d) && kotlin.jvm.internal.i.a(this.e, lVar.e) && this.f == lVar.f && this.g == lVar.g;
+    }
+
+    @Nullable
+    public final k f() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "427001446") ? (k) iSurgeon.surgeon$dispatch("427001446", new Object[]{this}) : this.e;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Type inference failed for: r0v10 */
+    /* JADX WARN: Type inference failed for: r0v3, types: [int] */
+    /* JADX WARN: Type inference failed for: r0v5 */
+    /* JADX WARN: Type inference failed for: r1v0 */
+    /* JADX WARN: Type inference failed for: r1v1, types: [int] */
+    /* JADX WARN: Type inference failed for: r1v2 */
+    /* JADX WARN: Type inference failed for: r2v13, types: [int] */
+    /* JADX WARN: Type inference failed for: r2v15, types: [int] */
+    public final int hashCode() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "-1163733969")) {
+            return ((Integer) iSurgeon.surgeon$dispatch("-1163733969", new Object[]{this})).intValue();
+        }
+        String str = this.a;
+        int iHashCode = (str == null ? 0 : str.hashCode()) * 31;
+        String str2 = this.b;
+        int iHashCode2 = (iHashCode + (str2 == null ? 0 : str2.hashCode())) * 31;
+        String str3 = this.c;
+        int iHashCode3 = (iHashCode2 + (str3 == null ? 0 : str3.hashCode())) * 31;
+        j jVar = this.d;
+        int iHashCode4 = (iHashCode3 + (jVar == null ? 0 : jVar.hashCode())) * 31;
+        k kVar = this.e;
+        int iHashCode5 = (iHashCode4 + (kVar != null ? kVar.hashCode() : 0)) * 31;
+        boolean z = this.f;
+        ?? r0 = z;
+        if (z) {
+            r0 = 1;
+        }
+        int i = (iHashCode5 + r0) * 31;
+        boolean z2 = this.g;
+        return i + (z2 ? 1 : z2);
+    }
+
+    @NotNull
+    public final String toString() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "220853173")) {
+            return (String) iSurgeon.surgeon$dispatch("220853173", new Object[]{this});
+        }
+        StringBuilder sb = new StringBuilder("ShadingWord(query=");
+        sb.append(this.a);
+        sb.append(", placeholder=");
+        sb.append(this.b);
+        sb.append(", color=");
+        sb.append(this.c);
+        sb.append(", image=");
+        sb.append(this.d);
+        sb.append(", traceInfo=");
+        sb.append(this.e);
+        sb.append(", fromMemoryCache=");
+        sb.append(this.f);
+        sb.append(", fromCache=");
+        return androidx.recyclerview.widget.c.c(sb, this.g, ')');
+    }
+}

@@ -1,0 +1,32 @@
+package com.aliexpress.android.moduleaisku.viewmodel;
+
+import com.alibaba.fastjson.JSONObject;
+import com.alibaba.surgeon.bridge.ISurgeon;
+import com.alibaba.surgeon.instrument.InstrumentAPI;
+import com.aliexpress.android.galaxy.common.model.IGalaxyComponent;
+import java.util.List;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes2.dex */
+public final class e2 extends b3 {
+    private static transient /* synthetic */ ISurgeon $surgeonFlag;
+
+    @Override // com.aliexpress.android.moduleaisku.viewmodel.b3
+    @NotNull
+    public final List<String> a() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "-1332262452") ? (List) iSurgeon.surgeon$dispatch("-1332262452", new Object[]{this}) : kotlin.collections.q.b("sku_quantity");
+    }
+
+    @Override // com.aliexpress.android.moduleaisku.viewmodel.b3
+    @NotNull
+    public final q0 c(@NotNull IGalaxyComponent iGalaxyComponent, @NotNull AISkuPanelViewModel aISkuPanelViewModel, @Nullable JSONObject jSONObject) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "1437285422")) {
+            return (q0) iSurgeon.surgeon$dispatch("1437285422", new Object[]{this, iGalaxyComponent, aISkuPanelViewModel, jSONObject});
+        }
+        kotlin.jvm.internal.i.f(aISkuPanelViewModel, "skuVm");
+        return new d2(iGalaxyComponent, aISkuPanelViewModel);
+    }
+}

@@ -1,0 +1,34 @@
+package com.aliexpress.common.io.net.akita.net;
+
+import com.alibaba.fastjson.serializer.b;
+import com.alibaba.surgeon.bridge.ISurgeon;
+import com.alibaba.surgeon.instrument.InstrumentAPI;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes2.dex */
+public class TracerouteItem {
+    private static transient /* synthetic */ ISurgeon $surgeonFlag;
+
+    /* JADX INFO: renamed from: ip, reason: collision with root package name */
+    public String f2ip;
+    public String time;
+    public int ttl;
+
+    public TracerouteItem(String str, String str2, int i) {
+        this.f2ip = str;
+        this.time = str2;
+        this.ttl = i;
+    }
+
+    public String toString() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "-1768681417")) {
+            return (String) iSurgeon.surgeon$dispatch("-1768681417", new Object[]{this});
+        }
+        StringBuilder sb = new StringBuilder("[ip:");
+        sb.append(this.f2ip);
+        sb.append(" - time:");
+        sb.append(this.time);
+        sb.append(" - ttl:");
+        return b.c(this.ttl, "]", sb);
+    }
+}

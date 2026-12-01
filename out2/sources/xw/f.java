@@ -1,0 +1,70 @@
+package xw;
+
+import aa0.z0;
+import com.alibaba.surgeon.bridge.ISurgeon;
+import com.alibaba.surgeon.instrument.InstrumentAPI;
+import kotlin.jvm.internal.i;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes2.dex */
+public final class f {
+    private static transient /* synthetic */ ISurgeon $surgeonFlag;
+    public final int a;
+
+    @Nullable
+    public final String b;
+
+    public f(int i, @Nullable String str) {
+        this.a = i;
+        this.b = str;
+    }
+
+    @Nullable
+    public final String a() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "651797621") ? (String) iSurgeon.surgeon$dispatch("651797621", new Object[]{this}) : this.b;
+    }
+
+    public final int b() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        return InstrumentAPI.support(iSurgeon, "-1385071887") ? ((Integer) iSurgeon.surgeon$dispatch("-1385071887", new Object[]{this})).intValue() : this.a;
+    }
+
+    public final boolean equals(@Nullable Object obj) {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "-1102691282")) {
+            return ((Boolean) iSurgeon.surgeon$dispatch("-1102691282", new Object[]{this, obj})).booleanValue();
+        }
+        if (this == obj) {
+            return true;
+        }
+        if (!(obj instanceof f)) {
+            return false;
+        }
+        f fVar = (f) obj;
+        return this.a == fVar.a && i.a(this.b, fVar.b);
+    }
+
+    public final int hashCode() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "420238309")) {
+            return ((Integer) iSurgeon.surgeon$dispatch("420238309", new Object[]{this})).intValue();
+        }
+        int i = this.a * 31;
+        String str = this.b;
+        return i + (str != null ? str.hashCode() : 0);
+    }
+
+    @NotNull
+    public final String toString() {
+        ISurgeon iSurgeon = $surgeonFlag;
+        if (InstrumentAPI.support(iSurgeon, "1287984831")) {
+            return (String) iSurgeon.surgeon$dispatch("1287984831", new Object[]{this});
+        }
+        StringBuilder sb = new StringBuilder("TabClickEvent(position=");
+        sb.append(this.a);
+        sb.append(", appUrlParamsJson=");
+        return z0.b(sb, this.b, ')');
+    }
+}

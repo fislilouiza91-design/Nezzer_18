@@ -1,0 +1,70 @@
+package com.alibaba.snsauth.user.bean.internal;
+
+/* JADX INFO: loaded from: /data/data/com.termux/files/home/ImageSearchTarget/classes2.dex */
+public class SnsAuthErrorInfo {
+    public static final int FACEBOOK_AUTH_FAILED_GET_TOKEN_FAILED = 20001;
+    public static final int FACEBOOK_AUTH_FAILED_GET_TOKEN_SUCCESS_LOGIN_RESULT_IS_NULL = 20000;
+    public static final int FACEBOOK_AUTH_FAILED_GET_USER_INFO_FAILED = 20005;
+    public static final int FACEBOOK_AUTH_FAILED_GET_USER_INFO_FAILED_RESPONSE_IS_NULL = 20003;
+    public static final int FACEBOOK_AUTH_FAILED_GET_USER_INFO_FAILED_TOKEN_IS_NULL = 20002;
+    public static final int FACEBOOK_AUTH_FAILED_GET_USER_INFO_FAILED_USERINFO_IS_NULL = 20004;
+    public static final int GOOGLE_AUTH_FAILED_GET_TOKEN_FAILED_GOOGLE_AUTH_EXCEPTION = 10011;
+    public static final int GOOGLE_AUTH_FAILED_GET_TOKEN_FAILED_HANDLE_USER_RECOVERABLE_AUTH_EXCEPTION_ACTIVITY_IS_NULL = 10005;
+    public static final int GOOGLE_AUTH_FAILED_GET_TOKEN_FAILED_HANDLE_USER_RECOVERABLE_AUTH_EXCEPTION_GOOGLE_PLAY_SERVICES_AVAILABILITY_EXCEPTION = 10006;
+    public static final int GOOGLE_AUTH_FAILED_GET_TOKEN_FAILED_HANDLE_USER_RECOVERABLE_AUTH_EXCEPTION_OTHER_EXCEPTION = 10007;
+    public static final int GOOGLE_AUTH_FAILED_GET_TOKEN_FAILED_IO_EXCEPTION = 10012;
+    public static final int GOOGLE_AUTH_FAILED_GET_TOKEN_FAILED_ON_ACTIVITY_RESULT_OTHER_ERROR = 10010;
+    public static final int GOOGLE_AUTH_FAILED_GET_TOKEN_FAILED_ON_ACTIVITY_RESULT_REQUEST_CODE_RECOVER_FROM_AUTH_ERROR = 10008;
+    public static final int GOOGLE_AUTH_FAILED_GET_TOKEN_FAILED_ON_ACTIVITY_RESULT_REQUEST_CODE_RECOVER_FROM_PLAY_SERVICES_ERROR = 10009;
+    public static final int GOOGLE_AUTH_FAILED_GET_TOKEN_FAILED_OTHER_EXCEPTION = 10013;
+    public static final int GOOGLE_AUTH_FAILED_GET_USER_INFO_FAILED = 10014;
+    public static final int GOOGLE_AUTH_FAILED_GET_USER_INFO_FAILED_TOKEN_INVALID_HANDLE_TOKEN_IS_INVALID_GET_TOKEN_GOOGLE_AUTH_EXCEPTION = 10015;
+    public static final int GOOGLE_AUTH_FAILED_GET_USER_INFO_FAILED_TOKEN_INVALID_HANDLE_TOKEN_IS_INVALID_GET_TOKEN_IO_EXCEPTION = 10016;
+    public static final int GOOGLE_AUTH_FAILED_GET_USER_INFO_FAILED_TOKEN_INVALID_HANDLE_TOKEN_IS_INVALID_GET_TOKEN_OTHER_EXCEPTION = 10017;
+    public static final int GOOGLE_AUTH_FAILED_GET_USER_INFO_FAILED_TOKEN_INVALID_HANDLE_TOKEN_IS_INVALID_GET_USER_INFO_FAILED = 10019;
+    public static final int GOOGLE_AUTH_FAILED_GET_USER_INFO_FAILED_TOKEN_INVALID_HANDLE_TOKEN_IS_INVALID_GET_USER_INFO_FAILED_TOKEN_INVALID = 10018;
+    public static final int GOOGLE_AUTH_FAILED_GOOGLE_PLAY_SERVICE_IS_NOT_AVAILABLE_USER_CAN_NOT_RECOVERY = 10002;
+    public static final int GOOGLE_AUTH_FAILED_GOOGLE_PLAY_SERVICE_IS_NOT_AVAILABLE_USER_CAN_RECOVERY = 10001;
+    public static final int GOOGLE_AUTH_FAILED_NETWORK_IS_NOT_OK = 10004;
+    public static final int GOOGLE_AUTH_FAILED_ON_ACTIVITY_RESULT_PICK_ACCOUNT_FAILED = 10003;
+    public static final int GOOGLE_AUTH_FAILED_PARAM_ACTIVITY_IS_NULL = 10000;
+    public static final int INSTAGRAM_AUTH_GET_TOKEN_FAILED = 60000;
+    public static final int INSTAGRAM_AUTH_GET_USER_INFO_FAILED = 60001;
+    public static final int INSTAGRAM_AUTH_GET_USER_INFO_HTTP_REQUEST_FAILED = 60002;
+    public static final int INSTAGRAM_AUTH_GET_USER_INFO_JSON_PARSE_FAILED = 60003;
+    public static final int INSTAGRAM_AUTH_GET_USER_INFO_OTHER_ERROR = 60004;
+    public static final int KLARNA_AUTH_CANCELED = 80001;
+    public static final int KLARNA_AUTH_FAILED = 80002;
+    public static final int KLARNA_AUTH_GET_TOKEN_FAILED = 80003;
+    public static final int KLARNA_AUTH_INTERNAL_ERROR = 80006;
+    public static final int KLARNA_AUTH_INVALID_RESULT = 80007;
+    public static final int KLARNA_AUTH_NETWORK_ERROR = 80004;
+    public static final int KLARNA_AUTH_PARAM_ACTIVITY_IS_NULL = 80000;
+    public static final int KLARNA_AUTH_SERVER_ERROR = 80005;
+    public static final int LINE_AUTH_AUTHENTICATION_AGENT_ERROR = 70003;
+    public static final int LINE_AUTH_ERROR_MODULE_NOT_INSTALLED = 70006;
+    public static final int LINE_AUTH_GET_TOKEN_FAILED = 70000;
+    public static final int LINE_AUTH_INTERNAL_ERROR = 70004;
+    public static final int LINE_AUTH_INVALID_RESULT = 70005;
+    public static final int LINE_AUTH_NETWORK_ERROR = 70001;
+    public static final int LINE_AUTH_SERVER_ERROR = 70002;
+    public static final int SNS_PLUGIN_INITIALIZE_FAILED = 100;
+    public static final int SNS_PLUGIN_INITIALIZE_FAILED_SDK_NOT_INSTALLED = 101;
+    public static final int TWITTER_AUTH_CANCEL = 40003;
+    public static final int TWITTER_AUTH_FAILED_GET_TOKEN_FAILED = 40001;
+    public static final int TWITTER_AUTH_FAILED_GET_USER_INFO_FAILED = 40002;
+    public static final int TWITTER_AUTH_FAILED_INITIALIZE_FAILED = 40004;
+    public static final int TWITTER_AUTH_FAILED_PARAM_ACTIVITY_IS_NULL = 40000;
+    public static final int UNKOWN_ERROR = 0;
+    public int err_code;
+    public String err_msg;
+    public String from;
+
+    public interface Huawei {
+        public static final int GET_AUTH_FAILED = 100000;
+        public static final int GET_TOKEN_FAILED = 100001;
+        public static final int GET_USER_INFO_FAILED = 100002;
+        public static final int GET_USER_JSON_PARSE_FAILED = 100003;
+        public static final int GET_USER_OTHER_ERROR = 100004;
+    }
+}
